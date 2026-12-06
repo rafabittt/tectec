@@ -42,6 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let systemVolume = SystemVolume()
     private var statusItem: NSStatusItem!
     private var retryTimer: Timer?
+    private lazy var permissionWindow = PermissionWindow { [weak self] in self?.openPermissions() }
     private var previewWork: [DispatchWorkItem] = []
     /// Atualizações via Sparkle: lê appcast.xml no GitHub e verifica sozinho (1x por dia).
     private let updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
@@ -75,11 +76,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func startMonitoring() {
         if keys.start() { retryTimer?.invalidate(); retryTimer = nil; updateIcon(); return }
-        if !KeyMonitor.hasPermission { KeyMonitor.requestPermission() }
+        // explain first; the system prompt comes from the window's "Abrir Ajustes" button
+        if !KeyMonitor.hasPermission { permissionWindow.show() }
         retryTimer?.invalidate()
         retryTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             guard let self else { return }
-            if self.keys.start() { self.retryTimer?.invalidate(); self.retryTimer = nil; self.updateIcon() }
+            if self.keys.start() {
+                self.retryTimer?.invalidate(); self.retryTimer = nil; self.updateIcon()
+                self.permissionWindow.close()
+            }
         }
     }
 
