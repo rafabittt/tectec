@@ -93,6 +93,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         statusItem.button?.image = img
         statusItem.button?.appearsDisabled = !settings.enabled
+        // the dimmed icon alone says nothing to VoiceOver
+        statusItem.button?.setAccessibilityLabel(!keys.isRunning ? "TecTec, sem permissão"
+                                                 : (settings.enabled ? "TecTec" : "TecTec, sons desativados"))
     }
 
     /// Ícone da barra de menus: tecla com Ç, desenhada como template (segue modo claro/escuro).
@@ -187,7 +190,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(header)
 
         if !keys.isRunning {
-            menu.addItem(item("⚠️ Permitir “Monitoramento de Entrada”…", #selector(openPermissions)))
+            let allow = item("Permitir “Monitoramento de Entrada”…", #selector(openPermissions))
+            allow.image = NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: "Atenção")
+            menu.addItem(allow)
             menu.addItem(item("Reiniciar TecTec", #selector(relaunch)))
         }
 
@@ -197,9 +202,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
 
         for type in SwitchType.allCases {
-            let header = NSMenuItem(title: type.rawValue, action: nil, keyEquivalent: "")
-            header.isEnabled = false
-            menu.addItem(header)
+            menu.addItem(sectionHeader(type.rawValue))
             for p in SwitchInfo.all where p.type == type {
                 let mi = item(p.name, #selector(selectProfile(_:)))
                 mi.representedObject = p.id
@@ -238,11 +241,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
         menu.addItem(volumeItem())
+        // the slider inside a menu is hard to reach by keyboard or VoiceOver: same control as menu items
+        menu.addItem(volumeStep("Aumentar volume", +1, NSUpArrowFunctionKey))
+        menu.addItem(volumeStep("Diminuir volume", -1, NSDownArrowFunctionKey))
 
         let opts = NSMenuItem(title: "Opções", action: nil, keyEquivalent: "")
         let om = NSMenu()
         om.addItem(check("Áudio espacial (posição da tecla)", settings.spatial, #selector(toggleSpatial)))
-        om.addItem(check("Modo fone de ouvido (HRTF imersivo)", settings.headphones, #selector(toggleHeadphones)))
+        let headphones = check("Som 3D no fone de ouvido", settings.headphones, #selector(toggleHeadphones))
+        headphones.toolTip = "Com fone, o som parece vir do lugar da tecla, como num teclado de verdade (áudio 3D, HRTF)."
+        om.addItem(headphones)
         let fixed = check("Volume fixo (ignora o volume do Mac)", settings.fixedVolume, #selector(toggleFixedVolume))
         fixed.toolTip = "O TecTec compensa quando você muda o volume do Mac, e o teclado continua soando igual. Ajuste o volume dele pela barra acima."
         om.addItem(fixed)
@@ -268,6 +276,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return mi
     }
 
+    /// Section title in the menu (native section header on macOS 14+, a disabled item on 13).
+    private func sectionHeader(_ title: String) -> NSMenuItem {
+        if #available(macOS 14.0, *) { return .sectionHeader(title: title) }
+        let mi = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+        mi.isEnabled = false
+        return mi
+    }
+
+    private func volumeStep(_ title: String, _ direction: Float, _ arrow: Int) -> NSMenuItem {
+        let mi = item(title, #selector(stepVolume(_:)), key: String(Character(UnicodeScalar(arrow)!)))
+        mi.keyEquivalentModifierMask = [.command]
+        mi.tag = Int(direction)
+        return mi
+    }
+
     private func check(_ title: String, _ on: Bool, _ sel: Selector) -> NSMenuItem {
         let mi = item(title, sel)
         mi.state = on ? .on : .off
@@ -275,6 +298,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private var volumeLabel: NSTextField?
+    private var volumeSlider: NSSlider?
     private var lastVolumeTick = Date.distantPast
 
     private func volumeItem() -> NSMenuItem {
@@ -289,6 +313,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         slider.numberOfTickMarks = 4
         slider.allowsTickMarkValuesOnly = false
         slider.toolTip = "Volume do TecTec. 100% = som original; acima disso o TecTec reforça o som. Com “Volume fixo” ligado, mudar o volume do Mac não altera o TecTec."
+        slider.setAccessibilityLabel("Volume do TecTec")
+        slider.setAccessibilityValueDescription("\(Volume.percent(settings.volumeLevel))%")
+        volumeSlider = slider
         let label = NSTextField(labelWithString: "\(Volume.percent(settings.volumeLevel))%")
         label.frame = NSRect(x: 214, y: 6, width: 52, height: 18)
         label.alignment = .right
@@ -313,11 +340,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settings.volumeLevel = s.floatValue
         sound.level = s.floatValue
         volumeLabel?.stringValue = "\(Volume.percent(s.floatValue))%"
+        s.setAccessibilityValueDescription("\(Volume.percent(s.floatValue))%")
         // um "tec" enquanto arrasta, para ouvir o nível na hora
         if Date().timeIntervalSince(lastVolumeTick) > 0.12 {
             lastVolumeTick = Date()
             sound.play(keyCode: 40, isDown: true)
         }
+    }
+    /// ⌘↑ / ⌘↓ in the menu: 5% of the bar per step, with the same "tec" as dragging.
+    @objc private func stepVolume(_ sender: NSMenuItem) {
+        let v = min(1, max(0, settings.volumeLevel + Float(sender.tag) * 0.05))
+        settings.volumeLevel = v
+        sound.level = v
+        volumeSlider?.floatValue = v
+        volumeSlider?.setAccessibilityValueDescription("\(Volume.percent(v))%")
+        volumeLabel?.stringValue = "\(Volume.percent(v))%"
+        sound.play(keyCode: 40, isDown: true)
     }
     @objc private func toggleSpatial() { settings.spatial.toggle(); sound.spatial = settings.spatial }
     @objc private func toggleHeadphones() { settings.headphones.toggle(); sound.headphones = settings.headphones }
@@ -355,8 +393,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.activate(ignoringOtherApps: true)
         NSApp.orderFrontStandardAboutPanel(options: [
             .applicationName: "TecTec",
-            .credits: NSAttributedString(string: "Som de teclado mecânico em cada tecla, feito para o layout ABNT2.\nSons: gravações reais de switches do projeto kbsim (github.com/tplai/kbsim), licença MIT, © Thomas Lai."),
+            .credits: Self.aboutCredits,
         ])
+    }
+
+    /// Credits with the system's small font and label colour (readable in dark mode) and a real link to kbsim.
+    static var aboutCredits: NSAttributedString {
+        let base: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+                                                   .foregroundColor: NSColor.labelColor]
+        let text = NSMutableAttributedString(string: "Som de teclado mecânico em cada tecla, feito para o layout ABNT2.\nSons: gravações reais de switches do projeto ", attributes: base)
+        var link = base
+        link[.link] = URL(string: "https://github.com/tplai/kbsim")!
+        text.append(NSAttributedString(string: "kbsim", attributes: link))
+        text.append(NSAttributedString(string: ", licença MIT, © Thomas Lai.", attributes: base))
+        let style = NSMutableParagraphStyle()
+        style.alignment = .center
+        text.addAttribute(.paragraphStyle, value: style, range: NSRange(location: 0, length: text.length))
+        return text
     }
     @objc private func quit() { NSApp.terminate(nil) }
 
