@@ -6,6 +6,21 @@
     <description>Atualizações do TecTec</description>
     <language>pt-BR</language>
     <item>
+      <title>TecTec 1.0.2</title>
+      <pubDate>Sun, 06 Dec 2026 14:12:04 GMT</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/rafabittt/tectec/releases/tag/v1.0.2</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<h3>TecTec 1.0.2</h3>
+<ul>
+<li><b>Primeira abertura explicada.</b> Antes de pedir a permissão de teclado, o TecTec mostra uma janela dizendo por que precisa dela e que nada do que você digita é gravado.</li>
+<li><b>Menu mais fácil de usar.</b> O volume funciona com o VoiceOver e pelo teclado, com os novos itens Aumentar volume (⌘↑) e Diminuir volume (⌘↓). O aviso de permissão usa um ícone do sistema e o “HRTF imersivo” agora se chama Som 3D no fone de ouvido.</li>
+</ul>
+]]></description>
+      <enclosure url="https://github.com/rafabittt/tectec/releases/download/v1.0.2/TecTec-1.0.2.dmg" length="1929868" type="application/octet-stream" sparkle:edSignature="xonxfTmWYDVIdNdJnALGGJPMsINw2umYyNIcFcFTutz+dml2FXzx1PCk0g+64FgsuJjyUCiFiqFZ8AR7P+baBg=="/>
+    </item>
+    <item>
       <title>TecTec 1.0.1</title>
       <pubDate>Mon, 16 Nov 2026 14:30:08 GMT</pubDate>
       <sparkle:version>2</sparkle:version>
