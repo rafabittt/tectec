@@ -35,8 +35,9 @@
         k.style.setProperty("--w", w);
         k.dataset.code = code === "EnterB" ? "Enter" : code;
         k.textContent = label;
-        if (kind === "gap") { k.tabIndex = -1; k.setAttribute("aria-hidden", "true"); }
-        else k.setAttribute("aria-label", label || code);
+        k.tabIndex = -1;   // the real keyboard plays it; keeps ~70 keys out of the Tab order
+        if (kind === "gap") k.setAttribute("aria-hidden", "true");
+        else k.setAttribute("aria-label", label || (code === "EnterB" ? "⏎" : code));
         el.appendChild(k);
       });
       board.appendChild(el);
@@ -119,7 +120,7 @@
     if (e.repeat) return;
     const code = e.code || "";
     if (!code || code === "Unidentified") return;
-    const typing = e.target.closest && e.target.closest("input, textarea, [contenteditable]");
+    const typing = e.target.closest && e.target.closest("input, textarea, select, button, a[href], summary, [contenteditable], [tabindex]:not([tabindex='-1'])");
     if (!typing && playVisible && (code === "Space" || code.startsWith("Arrow"))) e.preventDefault();
     press(code);
   });
@@ -143,7 +144,7 @@
     const sw = D.switches.find(s => s.id === id);
     $$("[data-switch]").forEach(b => {
       const on = b.dataset.switch === id;
-      b.setAttribute(b.getAttribute("role") === "menuitemradio" ? "aria-checked" : "aria-pressed", String(on));
+      b.setAttribute("aria-pressed", String(on));
     });
     if (nowEl && sw) nowEl.innerHTML = `${D.t.now} <b>${sw.name}</b> · ${sw.sound}`;
     preload(id);
@@ -188,6 +189,7 @@
   }).catch(() => {});
   fetch(`https://api.github.com/repos/${D.repo}`).then(r => r.ok ? r.json() : null).then(repo => {
     if (!repo) return;
+    if (repo.stargazers_count < 10) return;   // a "0 stars" badge doesn't help anyone
     $$(".stars").forEach(el => { el.querySelector("[data-stars]").textContent = repo.stargazers_count; el.hidden = false; });
   }).catch(() => {});
 })();

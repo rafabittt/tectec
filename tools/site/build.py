@@ -94,7 +94,7 @@ PT = dict(
     f_priv=("Só escuta, não guarda", "Ouve as teclas para tocar o som e mais nada. Não grava, não envia, e campos de senha nem chegam até ele."),
     f_upd=("Atualiza sozinho", "Assinado e notarizado pela Apple. Quando sai versão nova, o TecTec avisa e instala."),
     f_var=("Nunca soa repetido", "Cada toque varia um pouco o tom, como num teclado de verdade. Dá para desligar o som ao soltar a tecla."),
-    f_pack=("Seus próprios sons", "Importe pacotes do Mechvibes ou uma pasta de WAVs por tecla, e eles aparecem no menu."),
+    f_pack=("Seus próprios sons", "Coloque um pacote do Mechvibes ou uma pasta de sons por tecla em Pacotes personalizados › Abrir pasta de pacotes…, e ele aparece no menu. Aceita WAV, MP3, M4A, AIFF e CAF; .ogg ainda não."),
     i_kicker="Instalar", i_h="Três passos e pronto.",
     steps=[("Baixe e arraste", "Abra o DMG e arraste o TecTec para a pasta Aplicativos."),
            ("Dê a permissão", "Em Ajustes do Sistema › Privacidade e Segurança › <b>Monitoramento de Entrada</b>, ative o TecTec."),
@@ -122,11 +122,12 @@ EN = dict(
          ("Is it really free?", "Yes. No trial, no subscription, no ads and no in-app purchases. The code is on GitHub under the MIT license.", None),
          ("Does TecTec read what I type?", "It keeps and sends nothing. It only notices that a key was pressed to play the sound, and password fields never reach it (macOS Secure Input). That is why macOS asks for the Input Monitoring permission.", None),
          ("Does it work with my keyboard layout?", "Yes, with any keyboard. It is tuned for the Brazilian ABNT2 layout, and the spatial sound uses each key's physical position on the ABNT2 map, which is nearly the same on other layouts.", None),
-         ("Which Macs does it support?", "macOS 13 or later, on Apple silicon and Intel Macs.", None)],
+         ("Which Macs does it support?", "macOS 13 or later, on Apple silicon and Intel Macs.", None),
+         ("Is the app in English?", "Not yet: the menu is in Brazilian Portuguese only. It is short (switch names, volume, a few options), and translations are welcome on GitHub.", None)],
     skip="Skip to content",
     nav=[("#testar", "Try it"), ("#switches", "Switches"), ("#recursos", "Features"), ("#open-source", "Open source")],
     download="Download",
-    eyebrow="Free & open source · macOS 13 or later",
+    eyebrow="Free & open source · macOS 13 or later · App in Portuguese",
     h1="Every key, a satisfying <em>tec</em>.",
     lead="TecTec lives in your menu bar and plays a real mechanical switch on every key you press. 13 real recordings, with spatial sound that follows the key's position.",
     cta="Download for Mac", cta2="View on GitHub",
@@ -151,7 +152,7 @@ EN = dict(
     f_priv=("Listens, never keeps", "It hears keys to play a sound and nothing else. Nothing is recorded or sent, and password fields never reach it."),
     f_upd=("Updates itself", "Signed and notarized by Apple. When a new version ships, TecTec tells you and installs it."),
     f_var=("Never sounds repetitive", "Every press varies the pitch a little, like a real keyboard. Release sounds can be turned off."),
-    f_pack=("Bring your own sounds", "Import Mechvibes packs or a folder of per-key WAVs and they show up in the menu."),
+    f_pack=("Bring your own sounds", "Drop a Mechvibes pack or a folder of per-key sounds into the packs folder (in the menu: Pacotes personalizados › Abrir pasta de pacotes…) and it shows up in the menu. WAV, MP3, M4A, AIFF and CAF; .ogg isn't supported yet."),
     i_kicker="Install", i_h="Three steps and you're done.",
     steps=[("Download and drag", "Open the DMG and drag TecTec to Applications."),
            ("Grant permission", "In System Settings › Privacy &amp; Security › <b>Input Monitoring</b>, turn TecTec on."),
@@ -190,15 +191,15 @@ def page(L):
     # menu de mentira (o app de verdade, em HTML)
     menu = []
     for t in ["linear", "tactile", "clicky", "special"]:
-        menu.append(f'<div class="mh" role="presentation">{e(L["types"][t])}</div>')
+        menu.append(f'<div class="mh">{e(L["types"][t])}</div>')
         for s in switches:
             if s["type"] == t:
-                menu.append(f'<button type="button" role="menuitemradio" aria-checked="false" data-switch="{s["id"]}">{e(s["name"])}</button>')
-    menu_html = (f'<div class="menu-mock" role="menu" aria-label="{e(L["menu_alt"])}">'
+                menu.append(f'<button type="button" aria-pressed="false" data-switch="{s["id"]}">{e(s["name"])}</button>')
+    menu_html = (f'<div class="menu-mock" role="group" aria-label="{e(L["menu_alt"])}">'
                  f'<span class="anchor" aria-hidden="true"><img src="{b}assets/favicon.png" alt=""></span>'
                  + "".join(menu) +
-                 f'<hr><button type="button" role="menuitem" data-preview>{e(L["replay"])}</button>'
-                 f'<button type="button" role="menuitem" tabindex="-1" aria-disabled="true">{e(L["menu_upd"])}</button></div>')
+                 f'<hr><button type="button" data-preview>{e(L["replay"])}</button>'
+                 f'<button type="button" disabled>{e(L["menu_upd"])}</button></div>')
 
     picker = []
     for t in ["linear", "tactile", "clicky", "special"]:
@@ -208,7 +209,7 @@ def page(L):
 
     cards = "".join(
         f'<button type="button" class="sw reveal" aria-pressed="false" data-switch="{s["id"]}" style="--c:{TYPE_COLORS[s["type"]]}">'
-        f'<span class="t"><i></i>{e(L["types"][s["type"]])}</span><h3>{e(s["name"])}</h3><p>{e(s["sound"])}</p>'
+        f'<span class="t"><i></i>{e(L["types"][s["type"]])}</span><span class="nm">{e(s["name"])}</span><p>{e(s["sound"])}</p>'
         f'<span class="play-i">{PLAY} {e(L["listen"])}</span></button>' for s in switches)
 
     def cell(cls, icon, ttl, body, extra=""):
@@ -272,6 +273,7 @@ def page(L):
 <link rel="icon" href="{b}assets/favicon.png">
 <link rel="apple-touch-icon" href="{b}assets/icon-180.png">
 <link rel="preload" as="image" href="{b}assets/hero.webp">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="{b}assets/site.css">
 <script type="application/ld+json">{ld}</script>
 </head>
