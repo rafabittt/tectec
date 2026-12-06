@@ -112,15 +112,18 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 30px 80px rgba(0,0,0,.6); padding: 6px; font-size: 13px;
   animation: rise 1s .35s var(--ease) both;
 }
-.menu-mock .mh { color: var(--dim2); font-size: 12px; font-weight: 600; padding: 8px 10px 3px; }
+.menu-mock .mh { color: var(--dim); font-size: 12px; font-weight: 600; padding: 8px 10px 3px; }
 .menu-mock button {
   display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left; padding: 5px 10px 5px 24px; position: relative;
   background: none; border: 0; border-radius: 6px; cursor: pointer; color: var(--text); min-height: 28px;
 }
 .menu-mock button small { color: var(--dim2); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.menu-mock button:hover { background: #2f63d6; }
-.menu-mock button:hover small { color: rgba(255,255,255,.75); }
-.menu-mock button[aria-checked="true"]::before { content: "✓"; position: absolute; left: 8px; font-size: 12px; }
+@media (hover: hover) {
+  .menu-mock button:not([disabled]):hover { background: #2f63d6; }
+  .menu-mock button:not([disabled]):hover small { color: rgba(255,255,255,.75); }
+}
+.menu-mock button[disabled] { color: var(--dim); cursor: default; }
+.menu-mock button[aria-pressed="true"]::before { content: "✓"; position: absolute; left: 8px; font-size: 12px; }
 .menu-mock hr { border: 0; border-top: 1px solid var(--line); margin: 5px 8px; }
 .menu-mock .anchor { position: absolute; top: -40px; right: 30px; width: 28px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.14); display: grid; place-items: center; }
 .menu-mock .anchor img { width: 16px; height: 16px; filter: grayscale(1) brightness(2); }
@@ -132,8 +135,8 @@ section { padding: 110px 0; position: relative; }
 .kicker { color: var(--y); font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
 .head h2 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.04; font-weight: 720; margin: 12px 0 14px; }
 .head p { color: var(--dim); font-size: 18px; }
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-.reveal.in { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- playground ---------- */
 .play { background: radial-gradient(1200px 500px at 50% 0%, rgba(255, 212, 59, .07), transparent 70%), var(--bg); }
@@ -192,11 +195,11 @@ section { padding: 110px 0; position: relative; }
   background: rgba(18,18,21,.82); border: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   display: flex; flex-direction: column; gap: 8px; transition: border-color .25s, transform .3s var(--ease), background .25s;
 }
-.sw:hover { border-color: var(--line2); transform: translateY(-2px); }
+@media (hover: hover) { .sw:hover { border-color: var(--line2); transform: translateY(-2px); } }
 .sw[aria-pressed="true"] { border-color: var(--y); background: rgba(40, 34, 12, .82); }
 .sw .t { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim2); display: flex; align-items: center; gap: 8px; }
 .sw .t i { width: 8px; height: 8px; border-radius: 2px; background: var(--c, var(--y)); }
-.sw h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
+.sw .nm { display: block; font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
 .sw p { color: var(--dim); font-size: 14px; }
 .sw .play-i { margin-top: auto; font-size: 13px; color: var(--y); display: inline-flex; align-items: center; gap: 6px; }
 
@@ -271,7 +274,7 @@ footer .fine { max-width: 640px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
 .final p.meta { max-width: none; font-size: 13px; color: var(--dim2); }
