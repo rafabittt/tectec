@@ -93,14 +93,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if keys.isRunning {
             img = Self.menuBarIcon
         } else {
-            img = NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: "TecTec sem permissão")
+            img = NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: tr("TecTec sem permissão"))
             img?.isTemplate = true
         }
         statusItem.button?.image = img
         statusItem.button?.appearsDisabled = !settings.enabled
         // the dimmed icon alone says nothing to VoiceOver
-        statusItem.button?.setAccessibilityLabel(!keys.isRunning ? "TecTec, sem permissão"
-                                                 : (settings.enabled ? "TecTec" : "TecTec, sons desativados"))
+        statusItem.button?.setAccessibilityLabel(!keys.isRunning ? tr("TecTec, sem permissão")
+                                                 : (settings.enabled ? "TecTec" : tr("TecTec, sons desativados")))
     }
 
     /// Ícone da barra de menus: tecla com Ç, desenhada como template (segue modo claro/escuro).
@@ -149,7 +149,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             do {
                 sound.bank = try CustomPacks.load(dir)
             } catch {
-                alert("Não consegui carregar o pacote “\(name)”", error.localizedDescription)
+                alert(tr("Não consegui carregar o pacote “%@”", name), error.localizedDescription)
                 loadProfile(SwitchInfo.defaultID, preview: false)
                 return
             }
@@ -158,7 +158,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             do {
                 sound.bank = try SwitchBank.load(info)
             } catch {
-                alert("Não consegui carregar o switch “\(info.name)”", error.localizedDescription)
+                alert(tr("Não consegui carregar o switch “%@”", info.name), error.localizedDescription)
                 return
             }
             settings.profile = info.id
@@ -190,24 +190,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
-        let header = NSMenuItem(title: keys.isRunning ? "TecTec" : "TecTec — sem permissão", action: nil, keyEquivalent: "")
+        let header = NSMenuItem(title: keys.isRunning ? "TecTec" : tr("TecTec — sem permissão"), action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
 
         if !keys.isRunning {
-            let allow = item("Permitir “Monitoramento de Entrada”…", #selector(openPermissions))
-            allow.image = NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: "Atenção")
+            let allow = item(tr("Permitir “Monitoramento de Entrada”…"), #selector(openPermissions))
+            allow.image = NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: tr("Atenção"))
             menu.addItem(allow)
-            menu.addItem(item("Reiniciar TecTec", #selector(relaunch)))
+            menu.addItem(item(tr("Reiniciar TecTec"), #selector(relaunch)))
         }
 
-        let toggle = item("Sons ativados", #selector(toggleEnabled), key: "")
+        let toggle = item(tr("Sons ativados"), #selector(toggleEnabled), key: "")
         toggle.state = settings.enabled ? .on : .off
         menu.addItem(toggle)
         menu.addItem(.separator())
 
         for type in SwitchType.allCases {
-            menu.addItem(sectionHeader(type.rawValue))
+            menu.addItem(sectionHeader(type.title))
             for p in SwitchInfo.all where p.type == type {
                 let mi = item(p.name, #selector(selectProfile(_:)))
                 mi.representedObject = p.id
@@ -224,7 +224,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
 
         let packs = CustomPacks.list()
-        let packsItem = NSMenuItem(title: "Pacotes personalizados", action: nil, keyEquivalent: "")
+        let packsItem = NSMenuItem(title: tr("Pacotes personalizados"), action: nil, keyEquivalent: "")
         let sub = NSMenu()
         for dir in packs {
             let id = "pack:" + dir.lastPathComponent
@@ -234,45 +234,45 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             sub.addItem(mi)
         }
         if packs.isEmpty {
-            let none = NSMenuItem(title: "Nenhum pacote ainda", action: nil, keyEquivalent: "")
+            let none = NSMenuItem(title: tr("Nenhum pacote ainda"), action: nil, keyEquivalent: "")
             none.isEnabled = false
             sub.addItem(none)
         }
         sub.addItem(.separator())
-        sub.addItem(item("Abrir pasta de pacotes…", #selector(openPacks)))
+        sub.addItem(item(tr("Abrir pasta de pacotes…"), #selector(openPacks)))
         packsItem.submenu = sub
         menu.addItem(packsItem)
-        menu.addItem(item("Tocar prévia", #selector(preview), key: "p"))
+        menu.addItem(item(tr("Tocar prévia"), #selector(preview), key: "p"))
 
         menu.addItem(.separator())
         menu.addItem(volumeItem())
         // the slider inside a menu is hard to reach by keyboard or VoiceOver: same control as menu items
-        menu.addItem(volumeStep("Aumentar volume", +1, NSUpArrowFunctionKey))
-        menu.addItem(volumeStep("Diminuir volume", -1, NSDownArrowFunctionKey))
+        menu.addItem(volumeStep(tr("Aumentar volume"), +1, NSUpArrowFunctionKey))
+        menu.addItem(volumeStep(tr("Diminuir volume"), -1, NSDownArrowFunctionKey))
 
-        let opts = NSMenuItem(title: "Opções", action: nil, keyEquivalent: "")
+        let opts = NSMenuItem(title: tr("Opções"), action: nil, keyEquivalent: "")
         let om = NSMenu()
-        om.addItem(check("Áudio espacial (posição da tecla)", settings.spatial, #selector(toggleSpatial)))
-        let headphones = check("Som 3D no fone de ouvido", settings.headphones, #selector(toggleHeadphones))
-        headphones.toolTip = "Com fone, o som parece vir do lugar da tecla, como num teclado de verdade (áudio 3D, HRTF)."
+        om.addItem(check(tr("Áudio espacial (posição da tecla)"), settings.spatial, #selector(toggleSpatial)))
+        let headphones = check(tr("Som 3D no fone de ouvido"), settings.headphones, #selector(toggleHeadphones))
+        headphones.toolTip = tr("Com fone, o som parece vir do lugar da tecla, como num teclado de verdade (áudio 3D, HRTF).")
         om.addItem(headphones)
-        let fixed = check("Volume fixo (ignora o volume do Mac)", settings.fixedVolume, #selector(toggleFixedVolume))
-        fixed.toolTip = "O TecTec compensa quando você muda o volume do Mac, e o teclado continua soando igual. Ajuste o volume dele pela barra acima."
+        let fixed = check(tr("Volume fixo (ignora o volume do Mac)"), settings.fixedVolume, #selector(toggleFixedVolume))
+        fixed.toolTip = tr("O TecTec compensa quando você muda o volume do Mac, e o teclado continua soando igual. Ajuste o volume dele pela barra acima.")
         om.addItem(fixed)
-        om.addItem(check("Variação aleatória de tom", settings.pitch, #selector(togglePitch)))
-        om.addItem(check("Som ao soltar a tecla", settings.upSounds, #selector(toggleUp)))
-        om.addItem(check("Ignorar tecla segurada (repetição)", settings.ignoreRepeats, #selector(toggleRepeats)))
+        om.addItem(check(tr("Variação aleatória de tom"), settings.pitch, #selector(togglePitch)))
+        om.addItem(check(tr("Som ao soltar a tecla"), settings.upSounds, #selector(toggleUp)))
+        om.addItem(check(tr("Ignorar tecla segurada (repetição)"), settings.ignoreRepeats, #selector(toggleRepeats)))
         om.addItem(.separator())
-        om.addItem(check("Abrir ao iniciar o Mac", SMAppService.mainApp.status == .enabled, #selector(toggleLogin)))
+        om.addItem(check(tr("Abrir ao iniciar o Mac"), SMAppService.mainApp.status == .enabled, #selector(toggleLogin)))
         opts.submenu = om
         menu.addItem(opts)
 
         menu.addItem(.separator())
-        let upd = NSMenuItem(title: "Procurar atualizações…", action: #selector(SPUStandardUpdaterController.checkForUpdates(_:)), keyEquivalent: "")
+        let upd = NSMenuItem(title: tr("Procurar atualizações…"), action: #selector(SPUStandardUpdaterController.checkForUpdates(_:)), keyEquivalent: "")
         upd.target = updater
         menu.addItem(upd)
-        menu.addItem(item("Sobre o TecTec", #selector(about)))
-        menu.addItem(item("Sair", #selector(quit), key: "q"))
+        menu.addItem(item(tr("Sobre o TecTec"), #selector(about)))
+        menu.addItem(item(tr("Sair"), #selector(quit), key: "q"))
     }
 
     private func item(_ title: String, _ sel: Selector, key: String = "") -> NSMenuItem {
@@ -317,8 +317,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // marquinha no som original (100%)
         slider.numberOfTickMarks = 4
         slider.allowsTickMarkValuesOnly = false
-        slider.toolTip = "Volume do TecTec. 100% = som original; acima disso o TecTec reforça o som. Com “Volume fixo” ligado, mudar o volume do Mac não altera o TecTec."
-        slider.setAccessibilityLabel("Volume do TecTec")
+        slider.toolTip = tr("Volume do TecTec. 100% = som original; acima disso o TecTec reforça o som. Com “Volume fixo” ligado, mudar o volume do Mac não altera o TecTec.")
+        slider.setAccessibilityLabel(tr("Volume do TecTec"))
         slider.setAccessibilityValueDescription("\(Volume.percent(settings.volumeLevel))%")
         volumeSlider = slider
         let label = NSTextField(labelWithString: "\(Volume.percent(settings.volumeLevel))%")
@@ -376,7 +376,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if SMAppService.mainApp.status == .enabled { try SMAppService.mainApp.unregister() }
             else { try SMAppService.mainApp.register() }
         } catch {
-            alert("Não deu para alterar a abertura automática", "Mova o TecTec.app para a pasta Aplicativos e tente de novo.\n\n\(error.localizedDescription)")
+            alert(tr("Não deu para alterar a abertura automática"), tr("Mova o TecTec.app para a pasta Aplicativos e tente de novo.") + "\n\n" + error.localizedDescription)
         }
     }
     @objc private func openPacks() { NSWorkspace.shared.open(CustomPacks.folder) }
@@ -406,11 +406,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     static var aboutCredits: NSAttributedString {
         let base: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
                                                    .foregroundColor: NSColor.labelColor]
-        let text = NSMutableAttributedString(string: "Som de teclado mecânico em cada tecla, feito para o layout ABNT2.\nSons: gravações reais de switches do projeto ", attributes: base)
+        let text = NSMutableAttributedString(string: tr("Som de teclado mecânico em cada tecla, feito para o layout ABNT2.\nSons: gravações reais de switches do projeto "), attributes: base)
         var link = base
         link[.link] = URL(string: "https://github.com/tplai/kbsim")!
         text.append(NSAttributedString(string: "kbsim", attributes: link))
-        text.append(NSAttributedString(string: ", licença MIT, © Thomas Lai.", attributes: base))
+        text.append(NSAttributedString(string: tr(", licença MIT, © Thomas Lai."), attributes: base))
         let style = NSMutableParagraphStyle()
         style.alignment = .center
         text.addAttribute(.paragraphStyle, value: style, range: NSRange(location: 0, length: text.length))

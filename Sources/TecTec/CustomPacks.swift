@@ -113,9 +113,9 @@ enum CustomPacks {
         case empty, badConfig, ogg
         var errorDescription: String? {
             switch self {
-            case .empty: return "Nenhum som encontrado na pasta."
-            case .badConfig: return "config.json inválido."
-            case .ogg: return "Arquivos .ogg não são suportados pelo macOS. Converta para .wav ou .m4a."
+            case .empty: return tr("Nenhum som encontrado na pasta.")
+            case .badConfig: return tr("config.json inválido.")
+            case .ogg: return tr("Arquivos .ogg não são suportados pelo macOS. Converta para .wav ou .m4a.")
             }
         }
     }
