@@ -4,6 +4,8 @@ import AVFoundation
 /// Cada switch tem, ao apertar: GENERIC_R0…R4 (uma por fileira do teclado), SPACE, ENTER, BACKSPACE;
 /// e ao soltar: GENERIC, SPACE, ENTER, BACKSPACE.
 enum SwitchType: String, CaseIterable {
+    /// Nome do grupo no idioma do usuário.
+    var title: String { tr(rawValue) }
     case linear = "Lineares"
     case tactile = "Táteis"
     case clicky = "Clicky"
@@ -17,19 +19,19 @@ struct SwitchInfo {
     let sound: String     // descrição curta do som
 
     static let all: [SwitchInfo] = [
-        .init(id: "cream", name: "NovelKeys Cream", type: .linear, sound: "POM autolubrificante, grave e levemente arranhado"),
-        .init(id: "blackink", name: "Gateron Black Ink", type: .linear, sound: "pesado, carcaça fumê, thock profundo"),
-        .init(id: "redink", name: "Gateron Red Ink", type: .linear, sound: "leve, mais agudo e clacky"),
-        .init(id: "mxblack", name: "Cherry MX Black", type: .linear, sound: "o linear clássico pesado, seco"),
-        .init(id: "alpaca", name: "Alpaca", type: .linear, sound: "suave e cremoso, molas leves"),
-        .init(id: "turquoise", name: "Turquoise Tealios", type: .linear, sound: "lubrificado de fábrica, limpo e poppy"),
-        .init(id: "holypanda", name: "Holy Panda", type: .tactile, sound: "bump forte e arredondado, marcante"),
-        .init(id: "mxbrown", name: "Cherry MX Brown", type: .tactile, sound: "bump suave, o tátil de escritório"),
-        .init(id: "mxblue", name: "Cherry MX Blue", type: .clicky, sound: "clique agudo da jaqueta, o barulhento clássico"),
-        .init(id: "boxnavy", name: "Kailh Box Navy", type: .clicky, sound: "clique de barra de mola, alto e pesado"),
-        .init(id: "bluealps", name: "SKCM Blue Alps", type: .clicky, sound: "Alps vintage dos anos 80, clique cristalino"),
-        .init(id: "buckling", name: "Buckling Spring", type: .special, sound: "mola que flamba, o som do IBM Model M"),
-        .init(id: "topre", name: "Topre", type: .special, sound: "eletrocapacitivo de borracha, thock abafado"),
+        .init(id: "cream", name: "NovelKeys Cream", type: .linear, sound: tr("POM autolubrificante, grave e levemente arranhado")),
+        .init(id: "blackink", name: "Gateron Black Ink", type: .linear, sound: tr("pesado, carcaça fumê, thock profundo")),
+        .init(id: "redink", name: "Gateron Red Ink", type: .linear, sound: tr("leve, mais agudo e clacky")),
+        .init(id: "mxblack", name: "Cherry MX Black", type: .linear, sound: tr("o linear clássico pesado, seco")),
+        .init(id: "alpaca", name: "Alpaca", type: .linear, sound: tr("suave e cremoso, molas leves")),
+        .init(id: "turquoise", name: "Turquoise Tealios", type: .linear, sound: tr("lubrificado de fábrica, limpo e poppy")),
+        .init(id: "holypanda", name: "Holy Panda", type: .tactile, sound: tr("bump forte e arredondado, marcante")),
+        .init(id: "mxbrown", name: "Cherry MX Brown", type: .tactile, sound: tr("bump suave, o tátil de escritório")),
+        .init(id: "mxblue", name: "Cherry MX Blue", type: .clicky, sound: tr("clique agudo da jaqueta, o barulhento clássico")),
+        .init(id: "boxnavy", name: "Kailh Box Navy", type: .clicky, sound: tr("clique de barra de mola, alto e pesado")),
+        .init(id: "bluealps", name: "SKCM Blue Alps", type: .clicky, sound: tr("Alps vintage dos anos 80, clique cristalino")),
+        .init(id: "buckling", name: "Buckling Spring", type: .special, sound: tr("mola que flamba, o som do IBM Model M")),
+        .init(id: "topre", name: "Topre", type: .special, sound: tr("eletrocapacitivo de borracha, thock abafado")),
     ]
 
     static let defaultID = "holypanda"
