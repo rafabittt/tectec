@@ -70,6 +70,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             self.sound.play(keyCode: code, isDown: down)
         }
         startMonitoring()
+        StarPrompt.noteLaunch()
     }
 
     // MARK: - Permissão / monitor
@@ -186,6 +187,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     // MARK: - Menu
+
+    /// The star question comes only here, right after the person used TecTec's menu.
+    func menuDidClose(_ menu: NSMenu) {
+        StarPrompt.showIfDue { [weak self] in
+            guard let self, self.keys.isRunning, NSApp.modalWindow == nil else { return false }
+            // no About panel or permission window open
+            return !NSApp.windows.contains { $0.isVisible && $0.styleMask.contains(.titled) }
+        }
+    }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
