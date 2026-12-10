@@ -18,6 +18,7 @@ cp "$BIN_DIR/TecTec" "$APP/Contents/MacOS/TecTec"
 cp -R "$BIN_DIR/Sparkle.framework" "$APP/Contents/Frameworks/"
 cp -R Resources/Switches "$APP/Contents/Resources/Switches"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+cp -R Resources/*.lproj "$APP/Contents/Resources/"   # traduções da interface (en, pt-BR)
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -32,8 +33,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>${VERSION}</string>
   <key>CFBundleVersion</key><string>${BUILD}</string>
-  <key>CFBundleDevelopmentRegion</key><string>pt-BR</string>
-  <key>CFBundleLocalizations</key><array><string>pt-BR</string></array>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>pt-BR</string></array>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>

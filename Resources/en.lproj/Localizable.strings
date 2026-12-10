@@ -1,0 +1,77 @@
+/* TecTec: English. Each key is the Portuguese text used in the code. */
+
+/* Menu */
+"TecTec — sem permissão" = "TecTec — no permission";
+"Permitir “Monitoramento de Entrada”…" = "Allow “Input Monitoring”…";
+"Atenção" = "Warning";
+"Reiniciar TecTec" = "Restart TecTec";
+"Sons ativados" = "Sounds on";
+"Lineares" = "Linear";
+"Táteis" = "Tactile";
+"Clicky" = "Clicky";
+"Clássicos especiais" = "Special classics";
+"Pacotes personalizados" = "Custom packs";
+"Nenhum pacote ainda" = "No packs yet";
+"Abrir pasta de pacotes…" = "Open Packs Folder…";
+"Tocar prévia" = "Play Preview";
+"Aumentar volume" = "Volume Up";
+"Diminuir volume" = "Volume Down";
+"Opções" = "Options";
+"Áudio espacial (posição da tecla)" = "Spatial audio (key position)";
+"Som 3D no fone de ouvido" = "3D sound on headphones";
+"Com fone, o som parece vir do lugar da tecla, como num teclado de verdade (áudio 3D, HRTF)." = "With headphones, each sound seems to come from the key’s position, like a real keyboard (3D audio, HRTF).";
+"Volume fixo (ignora o volume do Mac)" = "Fixed volume (ignores the Mac volume)";
+"O TecTec compensa quando você muda o volume do Mac, e o teclado continua soando igual. Ajuste o volume dele pela barra acima." = "TecTec compensates when you change the Mac volume, so the keyboard keeps sounding the same. Set its volume with the slider above.";
+"Variação aleatória de tom" = "Random pitch variation";
+"Som ao soltar a tecla" = "Sound on key release";
+"Ignorar tecla segurada (repetição)" = "Ignore held keys (repeat)";
+"Abrir ao iniciar o Mac" = "Open at Login";
+"Procurar atualizações…" = "Check for Updates…";
+"Sobre o TecTec" = "About TecTec";
+"Sair" = "Quit";
+
+/* Volume */
+"Volume do TecTec" = "TecTec volume";
+"Volume do TecTec. 100% = som original; acima disso o TecTec reforça o som. Com “Volume fixo” ligado, mudar o volume do Mac não altera o TecTec." = "TecTec volume. 100% = original sound; above that, TecTec boosts it. With “Fixed volume” on, changing the Mac volume doesn’t affect TecTec.";
+
+/* Menu bar icon (VoiceOver) */
+"TecTec sem permissão" = "TecTec without permission";
+"TecTec, sem permissão" = "TecTec, no permission";
+"TecTec, sons desativados" = "TecTec, sounds off";
+
+/* Permission window */
+"Permissão do TecTec" = "TecTec Permission";
+"O TecTec precisa ouvir o teclado" = "TecTec needs to hear your keyboard";
+"Para tocar o som de cada tecla, o macOS pede a permissão “Monitoramento de Entrada”." = "To play a sound for each key, macOS asks for the “Input Monitoring” permission.";
+"O TecTec só vê qual tecla foi apertada, na hora, para tocar o som. Ele não grava, não guarda e não envia o que você digita. Campos de senha nem chegam ao app." = "TecTec only sees which key was pressed, at that moment, to play the sound. It doesn’t record, store or send anything you type. Password fields never even reach the app.";
+"Em Ajustes, ligue o TecTec na lista. O som começa sozinho em seguida." = "In Settings, turn on TecTec in the list. The sound starts on its own right after.";
+"Agora não" = "Not Now";
+"Abrir Ajustes" = "Open Settings";
+
+/* Errors */
+"Não consegui carregar o pacote “%@”" = "Couldn’t load the pack “%@”";
+"Não consegui carregar o switch “%@”" = "Couldn’t load the switch “%@”";
+"Nenhum som encontrado na pasta." = "No sounds found in the folder.";
+"config.json inválido." = "Invalid config.json.";
+"Arquivos .ogg não são suportados pelo macOS. Converta para .wav ou .m4a." = ".ogg files aren’t supported by macOS. Convert them to .wav or .m4a.";
+"Não deu para alterar a abertura automática" = "Couldn’t change Open at Login";
+"Mova o TecTec.app para a pasta Aplicativos e tente de novo." = "Move TecTec.app to the Applications folder and try again.";
+
+/* About */
+"Som de teclado mecânico em cada tecla, feito para o layout ABNT2.\nSons: gravações reais de switches do projeto " = "Mechanical keyboard sound on every key, made for the Brazilian ABNT2 layout.\nSounds: real switch recordings from the ";
+", licença MIT, © Thomas Lai." = " project, MIT license, © Thomas Lai.";
+
+/* Switch descriptions */
+"POM autolubrificante, grave e levemente arranhado" = "self-lubricating POM, deep and slightly scratchy";
+"pesado, carcaça fumê, thock profundo" = "heavy, smoky housing, deep thock";
+"leve, mais agudo e clacky" = "light, higher-pitched and clacky";
+"o linear clássico pesado, seco" = "the classic heavy linear, dry";
+"suave e cremoso, molas leves" = "smooth and creamy, light springs";
+"lubrificado de fábrica, limpo e poppy" = "factory-lubed, clean and poppy";
+"bump forte e arredondado, marcante" = "strong, rounded bump, very distinct";
+"bump suave, o tátil de escritório" = "gentle bump, the office tactile";
+"clique agudo da jaqueta, o barulhento clássico" = "sharp click jacket, the loud classic";
+"clique de barra de mola, alto e pesado" = "click bar, loud and heavy";
+"Alps vintage dos anos 80, clique cristalino" = "vintage 1980s Alps, crystal-clear click";
+"mola que flamba, o som do IBM Model M" = "buckling spring, the sound of the IBM Model M";
+"eletrocapacitivo de borracha, thock abafado" = "electro-capacitive rubber dome, muffled thock";
