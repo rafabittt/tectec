@@ -44,14 +44,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var retryTimer: Timer?
     private lazy var permissionWindow = PermissionWindow { [weak self] in self?.openPermissions() }
     private var previewWork: [DispatchWorkItem] = []
+    /// Versão nova encontrada pelo Sparkle, mostrada no próprio menu (e um ponto no ícone).
+    private let updateNotice = UpdateNotice()
     /// Atualizações via Sparkle: lê appcast.xml no GitHub e verifica sozinho (1x por dia).
-    private let updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
+    private let updater: SPUStandardUpdaterController
+    private var updateDot: NSView?
+
+    override init() {
+        updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: updateNotice, userDriverDelegate: updateNotice)
+        super.init()
+    }
 
     func applicationDidFinishLaunching(_ note: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
+        updateNotice.onChange = { [weak self] in self?.updateIcon() }
         updateIcon()
 
         sound.level = settings.volumeLevel
@@ -100,9 +109,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         statusItem.button?.image = img
         statusItem.button?.appearsDisabled = !settings.enabled
         // the dimmed icon alone says nothing to VoiceOver
-        statusItem.button?.setAccessibilityLabel(!keys.isRunning ? "TecTec, sem permissão"
-                                                 : (settings.enabled ? "TecTec" : "TecTec, sons desativados"))
+        var label = !keys.isRunning ? "TecTec, sem permissão" : (settings.enabled ? "TecTec" : "TecTec, sons desativados")
+        if updateNotice.version != nil { label += ", atualização disponível" }
+        statusItem.button?.setAccessibilityLabel(label)
+        updateUpdateDot()
     }
+
+    /// Small yellow dot (the Ç key colour) at the top right of the menu bar icon while an update waits.
+    private func updateUpdateDot() {
+        guard let button = statusItem.button else { return }
+        guard updateNotice.version != nil else { updateDot?.removeFromSuperview(); updateDot = nil; return }
+        if updateDot == nil {
+            let dot = NSView()
+            dot.wantsLayer = true
+            dot.layer?.backgroundColor = Self.accent.cgColor
+            dot.layer?.cornerRadius = 3.5
+            dot.layer?.borderWidth = 1
+            dot.layer?.borderColor = NSColor.black.withAlphaComponent(0.35).cgColor
+            button.addSubview(dot)
+            updateDot = dot
+        }
+        let size: CGFloat = 7
+        let b = button.bounds
+        // icon is 18 pt, centred: the dot sits on its top-right corner
+        let x = b.midX + 9 - size + 1.5
+        let y = button.isFlipped ? b.midY - 9 - 1.5 : b.midY + 9 - size + 1.5
+        updateDot?.frame = NSRect(x: x, y: y, width: size, height: size)
+    }
+
+    /// TecTec's one bright colour: the yellow of the Ç key (#FFD43B).
+    static let accent = NSColor(srgbRed: 1, green: 0xD4 / 255.0, blue: 0x3B / 255.0, alpha: 1)
 
     /// Ícone da barra de menus: tecla com Ç, desenhada como template (segue modo claro/escuro).
     static let menuBarIcon: NSImage = {
@@ -200,6 +236,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
+        if let version = updateNotice.version {
+            menu.addItem(updateItem(version))
+            menu.addItem(.separator())
+        }
+
         let header = NSMenuItem(title: keys.isRunning ? "TecTec" : "TecTec — sem permissão", action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
@@ -285,6 +326,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(item("Sair", #selector(quit), key: "q"))
     }
 
+    /// First item of the menu while a new version waits: one click updates and restarts TecTec.
+    private func updateItem(_ version: String) -> NSMenuItem {
+        // ready: installs right away; otherwise Sparkle's window opens (hence the "…")
+        let title = updateNotice.isReady ? "Atualizar para a versão \(version) e reiniciar"
+                                         : "Atualizar para a versão \(version) e reiniciar…"
+        let mi = item(title, #selector(installUpdate))
+        mi.attributedTitle = NSAttributedString(string: title, attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.menuFont(ofSize: 0).pointSize, weight: .semibold)])
+        if #available(macOS 14.4, *) {
+            mi.subtitle = updateNotice.isReady ? "A versão nova já foi baixada" : "Há uma versão nova do TecTec"
+        }
+        let config = NSImage.SymbolConfiguration(pointSize: 16, weight: .regular, scale: .large)
+            .applying(.init(paletteColors: [.black, Self.accent]))
+        mi.image = NSImage(systemSymbolName: "arrow.down.circle.fill", accessibilityDescription: "Atualização")?
+            .withSymbolConfiguration(config)
+        return mi
+    }
+
     private func item(_ title: String, _ sel: Selector, key: String = "") -> NSMenuItem {
         let mi = NSMenuItem(title: title, action: sel, keyEquivalent: key)
         mi.target = self
@@ -345,6 +404,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     // MARK: - Ações
 
+    @objc private func installUpdate() {
+        if updateNotice.installIfReady() { return }   // Sparkle installs and relaunches TecTec
+        updater.updater.checkForUpdates()              // Sparkle's window for this version
+    }
     @objc private func toggleEnabled() { settings.enabled.toggle(); updateIcon() }
     @objc private func selectProfile(_ sender: NSMenuItem) {
         guard let id = sender.representedObject as? String else { return }
