@@ -241,7 +241,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(.separator())
         }
 
-        let header = NSMenuItem(title: keys.isRunning ? "TecTec" : "TecTec — sem permissão", action: nil, keyEquivalent: "")
+        let header = NSMenuItem(title: keys.isRunning ? "TecTec · by rafabittt" : "TecTec — sem permissão", action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
 
@@ -483,7 +483,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         var link = base
         link[.link] = URL(string: "https://github.com/tplai/kbsim")!
         text.append(NSAttributedString(string: "kbsim", attributes: link))
-        text.append(NSAttributedString(string: ", licença MIT, © Thomas Lai.", attributes: base))
+        text.append(NSAttributedString(string: ", licença MIT, © Thomas Lai.\n\nby ", attributes: base))
+        var dev = base
+        dev[.link] = URL(string: "https://github.com/rafabittt")!
+        text.append(NSAttributedString(string: "rafabittt", attributes: dev))
         let style = NSMutableParagraphStyle()
         style.alignment = .center
         text.addAttribute(.paragraphStyle, value: style, range: NSRange(location: 0, length: text.length))
