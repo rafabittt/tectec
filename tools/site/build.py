@@ -58,7 +58,7 @@ TYPE_COLORS = {"linear": "#85857f", "tactile": "#85857f", "clicky": "#85857f", "
 PT = dict(
     lang="pt-BR", path="", base="", dev="Desenvolvido por", other="en/", other_label="English", other_hreflang="en",
     title="TecTec: som de teclado mecânico grátis para Mac (ABNT2)",
-    og_locale="pt_BR", og_locale_alt="en_US", og_alt="Ícone do TecTec, uma tecla amarela com Ç, sobre um teclado mecânico",
+    og_locale="pt_BR", og_locale_alt="en_US", og_img="og.jpg", og_alt="TecTec: Cada tecla, um tec. Teclado mecânico escuro com uma tecla amarela em destaque",
     desc="Som de teclado mecânico grátis no Mac: 13 switches gravados de verdade, som espacial pelo layout ABNT2. Open source, uma alternativa gratuita ao Klack.",
     faq_k="Perguntas", faq_h="Perguntas frequentes",
     faq=[("O TecTec é uma alternativa gratuita ao Klack?", "Sim. O TecTec também toca som de teclado mecânico no Mac, mas é grátis e open source (MIT), com sons próprios do projeto kbsim e o layout ABNT2. O Klack é um app pago, vendido na Mac App Store (conferido em dezembro de 2026). O TecTec não tem relação com o Klack nem com o desenvolvedor dele.", ("Klack na Mac App Store", "https://apps.apple.com/us/app/klack/id6446206067")),
@@ -88,7 +88,7 @@ PT = dict(
     f_kicker="Recursos", f_h="Pequeno por fora, caprichado por dentro.",
     f_p="Um app nativo, leve e discreto, que só faz uma coisa e faz bem feito.",
     f_photo=("Gravações reais, não síntese", "Cada switch foi gravado apertando e soltando, com som próprio para cada fileira, para o Espaço, o Enter e o Backspace."),
-    f_photo_alt="Switch mecânico sem a tecla, com a haste vermelha em cruz e a mola aparente",
+    f_photo_alt="Teclado mecânico branco com uma tecla removida, mostrando o switch vermelho com a haste em cruz",
     f_abnt=("Feito para o ABNT2", "O som sai do lugar da tecla: Q na esquerda, Ç e ~ na direita. Com fone, fica imersivo."),
     f_bar=("Mora na barra de menus", "Nativo em Swift, leve e instantâneo. Fica só no ícone da barra de menus, fora do Dock."),
     f_priv=("Só escuta, não guarda", "Ouve as teclas para tocar o som e mais nada. Não grava, não envia, e campos de senha nem chegam até ele."),
@@ -115,7 +115,7 @@ PT = dict(
 EN = dict(
     lang="en", path="en/", base="../", dev="Developed by", other="../", other_label="Português", other_hreflang="pt-BR",
     title="TecTec: free Klack alternative for Mac keyboard sounds",
-    og_locale="en_US", og_locale_alt="pt_BR", og_alt="TecTec icon, a yellow key with Ç, over a mechanical keyboard",
+    og_locale="en_US", og_locale_alt="pt_BR", og_img="og-en.jpg", og_alt="TecTec: Every key, a satisfying tec. Dark mechanical keyboard with one yellow key in focus",
     desc="Free, open-source mechanical keyboard sounds for Mac: 13 real switch recordings and spatial sound in your menu bar. A free alternative to Klack.",
     faq_k="FAQ", faq_h="Questions",
     faq=[("Is TecTec a free alternative to Klack?", "Yes. TecTec also plays mechanical keyboard sounds on your Mac, but it is free and open source (MIT), with its own sounds from the kbsim project. Klack is a paid app sold on the Mac App Store (checked December 2026). TecTec is not affiliated with Klack or its developer.", ("Klack on the Mac App Store", "https://apps.apple.com/us/app/klack/id6446206067")),
@@ -146,7 +146,7 @@ EN = dict(
     f_kicker="Features", f_h="Small on the outside, crafted on the inside.",
     f_p="A native, light, quiet app that does one thing and does it well.",
     f_photo=("Real recordings, not synthesis", "Every switch was recorded pressing and releasing, with its own sound for each row, Space, Enter and Backspace."),
-    f_photo_alt="A mechanical switch without its keycap, red cross stem and spring visible",
+    f_photo_alt="White mechanical keyboard with one keycap removed, showing a red switch with its cross stem",
     f_abnt=("Sound with a position", "The sound comes from where the key is: Q on the left, Enter on the right. Made for the Brazilian ABNT2 layout, too."),
     f_bar=("Lives in the menu bar", "Native Swift, light and instant. Just an icon in the menu bar, out of your Dock."),
     f_priv=("Listens, never keeps", "It hears keys to play a sound and nothing else. Nothing is recorded or sent, and password fields never reach it."),
@@ -237,7 +237,7 @@ def page(L):
         "@type": "SoftwareApplication", "name": "TecTec", "description": L["desc"], "url": url, "inLanguage": L["lang"],
         "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": LATEST, "softwareVersion": VERSION,
-        "license": "https://opensource.org/licenses/MIT", "codeRepository": REPO, "image": SITE + "assets/og.jpg",
+        "license": "https://opensource.org/licenses/MIT", "codeRepository": REPO, "image": SITE + "assets/" + L["og_img"],
         "author": {"@type": "Person", "name": "Rafael Bittencourt", "alternateName": "rafabittt", "url": "https://github.com/rafabittt"},
     }, {
         "@type": "FAQPage", "inLanguage": L["lang"],
@@ -263,13 +263,13 @@ def page(L):
 <meta property="og:title" content="{e(L['title'])}">
 <meta property="og:description" content="{e(L['desc'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}assets/og.jpg">
+<meta property="og:image" content="{SITE}assets/{L['og_img']}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(L['og_alt'])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(L['title'])}">
 <meta name="twitter:description" content="{e(L['desc'])}">
-<meta name="twitter:image" content="{SITE}assets/og.jpg">
+<meta name="twitter:image" content="{SITE}assets/{L['og_img']}">
 <link rel="icon" href="{b}assets/favicon.png">
 <link rel="apple-touch-icon" href="{b}assets/icon-180.png">
 <link rel="preload" as="image" href="{b}assets/hero.webp">
