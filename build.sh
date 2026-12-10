@@ -37,7 +37,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
-  <key>NSHumanReadableCopyright</key><string>MIT · Sons de switches: kbsim (MIT) © Thomas Lai.</string>
+  <key>NSHumanReadableCopyright</key><string>© 2026 Rafael Bittencourt (rafabittt) · MIT · Sons de switches: kbsim (MIT) © Thomas Lai.</string>
   <key>SUFeedURL</key><string>https://raw.githubusercontent.com/rafabittt/tectec/main/appcast.xml</string>
   <key>SUPublicEDKey</key><string>U720P9Se8j8/B6uOB9bgcYPEDhVDnmdTXoo1Gou2D5Y=</string>
   <key>SUEnableAutomaticChecks</key><true/>

@@ -56,7 +56,7 @@ DEFAULT = "holypanda"
 TYPE_COLORS = {"linear": "#85857f", "tactile": "#85857f", "clicky": "#85857f", "special": "#85857f"}   # Grafite: one vivid color (the yellow), types in gray
 
 PT = dict(
-    lang="pt-BR", path="", base="", other="en/", other_label="English", other_hreflang="en",
+    lang="pt-BR", path="", base="", dev="Desenvolvido por", other="en/", other_label="English", other_hreflang="en",
     title="TecTec: som de teclado mecânico grátis para Mac (ABNT2)",
     og_locale="pt_BR", og_locale_alt="en_US", og_alt="Ícone do TecTec, uma tecla amarela com Ç, sobre um teclado mecânico",
     desc="Som de teclado mecânico grátis no Mac: 13 switches gravados de verdade, som espacial pelo layout ABNT2. Open source, uma alternativa gratuita ao Klack.",
@@ -73,7 +73,7 @@ PT = dict(
     h1="Cada tecla, um <em>tec</em>.",
     lead="O TecTec fica na barra de menus e toca um switch mecânico de verdade a cada tecla que você aperta. 13 gravações reais e som espacial pelo layout ABNT2.",
     cta="Baixar para Mac", cta2="Ver no GitHub",
-    meta='Versão <span data-version>{v}</span> · <span data-size>{s}</span> · Apple Silicon e Intel · Notarizado pela Apple',
+    meta='Versão <span data-version>{v}</span> · <span data-size>{s}</span> · Apple Silicon e Intel · Notarizado pela Apple · by <a href="https://github.com/rafabittt">rafabittt</a>',
     hint='Psiu: aperta qualquer tecla. Até o <kbd>Ç</kbd>.',
     types={"linear": "Lineares", "tactile": "Táteis", "clicky": "Clicky", "special": "Clássicos"},
     menu_on="Sons ativados", menu_upd="Procurar atualizações…", menu_quit="Sair",
@@ -113,7 +113,7 @@ PT = dict(
 )
 
 EN = dict(
-    lang="en", path="en/", base="../", other="../", other_label="Português", other_hreflang="pt-BR",
+    lang="en", path="en/", base="../", dev="Developed by", other="../", other_label="Português", other_hreflang="pt-BR",
     title="TecTec: free Klack alternative for Mac keyboard sounds",
     og_locale="en_US", og_locale_alt="pt_BR", og_alt="TecTec icon, a yellow key with Ç, over a mechanical keyboard",
     desc="Free, open-source mechanical keyboard sounds for Mac: 13 real switch recordings and spatial sound in your menu bar. A free alternative to Klack.",
@@ -131,7 +131,7 @@ EN = dict(
     h1="Every key, a satisfying <em>tec</em>.",
     lead="TecTec lives in your menu bar and plays a real mechanical switch on every key you press. 13 real recordings, with spatial sound that follows the key’s position.",
     cta="Download for Mac", cta2="View on GitHub",
-    meta='Version <span data-version>{v}</span> · <span data-size>{s}</span> · Apple silicon &amp; Intel · Notarized by Apple',
+    meta='Version <span data-version>{v}</span> · <span data-size>{s}</span> · Apple silicon &amp; Intel · Notarized by Apple · by <a href="https://github.com/rafabittt">rafabittt</a>',
     hint="Psst: press any key.",
     types={"linear": "Linear", "tactile": "Tactile", "clicky": "Clicky", "special": "Classics"},
     menu_on="Sounds on", menu_upd="Check for Updates…", menu_quit="Quit",
@@ -238,7 +238,7 @@ def page(L):
         "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": LATEST, "softwareVersion": VERSION,
         "license": "https://opensource.org/licenses/MIT", "codeRepository": REPO, "image": SITE + "assets/og.jpg",
-        "author": {"@type": "Person", "name": "Rafael Bittencourt"},
+        "author": {"@type": "Person", "name": "Rafael Bittencourt", "alternateName": "rafabittt", "url": "https://github.com/rafabittt"},
     }, {
         "@type": "FAQPage", "inLanguage": L["lang"],
         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in L["faq"]],
@@ -397,7 +397,7 @@ def page(L):
 
 <footer>
   <div class="wrap">
-    <span>© 2026 TecTec · MIT · {foot}</span>
+    <span>© 2026 TecTec · {L['dev']} <a href="https://github.com/rafabittt">Rafael Bittencourt (@rafabittt)</a> · MIT · {foot}</span>
     <span class="fine">{e(L['fine'])}</span>
   </div>
 </footer>
