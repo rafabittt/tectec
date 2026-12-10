@@ -135,6 +135,11 @@
       k.addEventListener("pointerup", up); k.addEventListener("pointercancel", up);
     });
     board.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
+    // fade the right edge while part of the keyboard is still off screen (small screens)
+    const edge = () => board.classList.toggle("more", board.scrollLeft + board.clientWidth < board.scrollWidth - 4);
+    board.addEventListener("scroll", edge, { passive: true });
+    addEventListener("resize", edge);
+    edge();
   }
 
   // ---------- escolha de switch (seletor, cartões e menu de mentira ficam em sincronia) ----------
@@ -147,6 +152,12 @@
       b.setAttribute("aria-pressed", String(on));
     });
     if (nowEl && sw) nowEl.innerHTML = `${D.t.now} <b>${sw.name}</b> · ${sw.sound}`;
+    // small screens: the picker is one swipeable row, so keep the chosen chip in view (without moving the page)
+    const pk = $(".picker"), chip = pk && pk.querySelector(`.chip-btn[data-switch="${id}"]`);
+    if (pk && chip && pk.scrollWidth > pk.clientWidth) {
+      const a = chip.getBoundingClientRect(), r = pk.getBoundingClientRect();
+      if (a.left < r.left + 20 || a.right > r.right - 28) pk.scrollLeft += a.left - r.left - (r.width - a.width) / 2;
+    }
     preload(id);
     if (demo) preview();
   }

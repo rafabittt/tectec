@@ -73,7 +73,7 @@ button { font: inherit; color: inherit; }
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; isolation: isolate; }
 .hero-bg { position: absolute; inset: 0 0 0 26%; z-index: -2; }
-.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 70%; opacity: .95; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 70%; opacity: .95; }
 .hero-bg::after {
   content: ""; position: absolute; inset: 0;
   background:
@@ -103,16 +103,27 @@ button { font: inherit; color: inherit; }
 
 /* menu mock (o "app" na barra de menus) */
 .menu-mock {
-  position: absolute; right: max(20px, calc((100% - var(--max)) / 2)); top: 104px; width: 300px;
+  position: absolute; right: max(20px, calc((100% - var(--max)) / 2)); top: 128px; width: 280px;
   background: rgba(36, 36, 40, .9); border: 1px solid rgba(255,255,255,.2); border-radius: 12px;
   backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
   box-shadow: 0 30px 80px rgba(0,0,0,.6); padding: 6px; font-size: 13px;
   animation: rise 1s .35s var(--ease) both;
 }
-.menu-mock .mh { color: var(--dim); font-size: 12px; font-weight: 600; padding: 8px 10px 3px; }
+/* a slice of the macOS menu bar, so the menu reads as "opened from the menu bar" */
+.menu-mock::before {
+  content: ""; position: absolute; top: -40px; right: -24px; width: 420px; height: 30px; border-radius: 9px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.09);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+.menu-mock::after {
+  content: "\25CF\2002\25CF\2002\25CF"; position: absolute; top: -33px; right: 74px; font-size: 7px; letter-spacing: 4px;
+  color: rgba(255,255,255,.38); line-height: 16px;
+}
+.menu-mock .mh { color: var(--dim); font-size: 12px; font-weight: 600; padding: 6px 10px 2px; }
 .menu-mock button {
   display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left; padding: 5px 10px 5px 24px; position: relative;
-  background: none; border: 0; border-radius: 6px; cursor: pointer; color: var(--text); min-height: 28px;
+  background: none; border: 0; border-radius: 6px; cursor: pointer; color: var(--text); min-height: 26px;
 }
 .menu-mock button small { color: var(--dim2); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (hover: hover) {
@@ -122,7 +133,7 @@ button { font: inherit; color: inherit; }
 .menu-mock button[disabled] { color: var(--dim); cursor: default; }
 .menu-mock button[aria-pressed="true"]::before { content: "✓"; position: absolute; left: 8px; font-size: 12px; }
 .menu-mock hr { border: 0; border-top: 1px solid var(--line); margin: 5px 8px; }
-.menu-mock .anchor { position: absolute; top: -40px; right: 30px; width: 28px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.14); display: grid; place-items: center; }
+.menu-mock .anchor { position: absolute; top: -36px; right: 30px; width: 28px; height: 22px; z-index: 1; border-radius: 6px; background: rgba(255,255,255,.14); display: grid; place-items: center; }
 .menu-mock .anchor img { width: 16px; height: 16px; filter: grayscale(1) brightness(2); }
 
 /* ---------- sections ---------- */
@@ -137,7 +148,7 @@ section { padding: 110px 0; position: relative; }
 
 /* ---------- playground ---------- */
 .play { background: var(--bg); }
-.picker { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+.picker { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 28px; max-width: 920px; }
 .picker .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg2); }
 .picker .grp > span { font-size: 13px; color: var(--dim); padding: 0 8px 0 10px; }
 .chip-btn { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--dim); font-size: 14px; cursor: pointer; transition: background .2s, color .2s; }
@@ -269,6 +280,23 @@ footer .fine { max-width: 640px; }
   .cell.photo { grid-column: span 1; }
   .hint { display: none; }
   .board { --u: 30px; }   /* comfortable tap size; the board scrolls sideways */
+  /* switch picker: one swipeable row instead of stacked oval groups */
+  .picker {
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: none;
+    margin-inline: -20px; padding: 0 20px 4px; scroll-snap-type: x proximity; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 28px), transparent);
+  }
+  .picker::-webkit-scrollbar { display: none; }
+  .picker .grp { flex: none; flex-wrap: nowrap; scroll-snap-align: start; }
+  .chip-btn { white-space: nowrap; }
+  /* keyboard: fade the right edge while there is more to scroll */
+  .board { scrollbar-width: none; }
+  .board::-webkit-scrollbar { display: none; }
+  .board.more {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), rgba(0,0,0,.15));
+            mask-image: linear-gradient(90deg, #000 calc(100% - 56px), rgba(0,0,0,.15));
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
