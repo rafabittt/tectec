@@ -127,7 +127,7 @@ EN = dict(
     skip="Skip to content",
     nav=[("#testar", "Try it"), ("#switches", "Switches"), ("#recursos", "Features"), ("#open-source", "Open source")],
     download="Download",
-    eyebrow="Free & open source · macOS 13 or later · App in Portuguese",
+    eyebrow="Free & open source · macOS 13 or later · In English and Portuguese",
     h1="Every key, a satisfying <em>tec</em>.",
     lead="TecTec lives in your menu bar and plays a real mechanical switch on every key you press. 13 real recordings, with spatial sound that follows the key’s position.",
     cta="Download for Mac", cta2="View on GitHub",
