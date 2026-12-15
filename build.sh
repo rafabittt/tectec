@@ -42,6 +42,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>SUFeedURL</key><string>https://raw.githubusercontent.com/rafabittt/tectec/main/appcast.xml</string>
   <key>SUPublicEDKey</key><string>U720P9Se8j8/B6uOB9bgcYPEDhVDnmdTXoo1Gou2D5Y=</string>
   <key>SUEnableAutomaticChecks</key><true/>
+  <key>SUAllowsPackageUpdates</key><false/>
 </dict>
 </plist>
 PLIST
