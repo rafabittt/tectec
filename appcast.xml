@@ -6,6 +6,27 @@
     <description>Atualizações do TecTec</description>
     <language>pt-BR</language>
     <item>
+      <title>TecTec 1.0.6</title>
+      <pubDate>Tue, 15 Dec 2026 16:08:28 GMT</pubDate>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>1.0.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/rafabittt/tectec/releases/tag/v1.0.6</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<h3>TecTec 1.0.6</h3>
+<ul>
+<li><b>Now in English.</b> Menus, windows and messages are in English. Macs set to Portuguese keep everything in Portuguese.</li>
+<li><b>Safer updates.</b> Sparkle, the updater inside TecTec, moves to 2.11.0 with its latest security fixes, and TecTec now only accepts updates as a regular app, never as an installer package.</li>
+<li><b>Update window in front.</b> When you check for updates from the menu bar, the window now comes to the front.</li>
+</ul>
+<h3>Em português</h3>
+<ul>
+<li><b>App em inglês.</b> Quem usa o Mac em português continua vendo tudo em português.</li>
+<li><b>Atualizações mais seguras.</b> O Sparkle (o atualizador do TecTec) vai para a 2.11.0, com as correções de segurança mais recentes, e o TecTec só aceita atualização como app, nunca como pacote instalador.</li>
+</ul>
+]]></description>
+      <enclosure url="https://github.com/rafabittt/tectec/releases/download/v1.0.6/TecTec-1.0.6.dmg" length="1992590" type="application/octet-stream" sparkle:edSignature="i/COJJnRK2qBQKnvNs5bQxgSeHXvr/9RKyiGNIySuUN5miRgNdDPCKpSD7IFjqzdKS8IbZ7NgfwRBmzb47sVDA=="/>
+    </item>
+    <item>
       <title>TecTec 1.0.5</title>
       <pubDate>Thu, 10 Dec 2026 15:13:28 GMT</pubDate>
       <sparkle:version>6</sparkle:version>

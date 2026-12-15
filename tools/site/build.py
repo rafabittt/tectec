@@ -123,7 +123,7 @@ EN = dict(
          ("Does TecTec read what I type?", "It keeps and sends nothing. It only notices that a key was pressed to play the sound, and password fields never reach it (macOS Secure Input). That is why macOS asks for the Input Monitoring permission.", None),
          ("Does it work with my keyboard layout?", "Yes, with any keyboard. It is tuned for the Brazilian ABNT2 layout, and the spatial sound uses each key’s physical position on the ABNT2 map, which is nearly the same on other layouts.", None),
          ("Which Macs does it support?", "macOS 13 or later, on Apple silicon and Intel Macs.", None),
-         ("Is the app in English?", "Not yet: the menu is in Brazilian Portuguese only. It is short (switch names, volume, a few options), and translations are welcome on GitHub.", None)],
+         ("Is the app in English?", "Yes, since version 1.0.6. Macs set to Portuguese show it in Brazilian Portuguese.", None)],
     skip="Skip to content",
     nav=[("#testar", "Try it"), ("#switches", "Switches"), ("#recursos", "Features"), ("#open-source", "Open source")],
     download="Download",
