@@ -40,7 +40,7 @@ Fica na barra de menus e toca um som de switch mecânico a cada tecla.
    *Ajustes do Sistema → Privacidade e Segurança → Monitoramento de Entrada*.
    Se o ícone continuar com ⚠️, use **Reiniciar TecTec** no menu.
 
-O app é assinado com Developer ID e notarizado pela Apple, então abre sem aviso de segurança.
+O app é assinado com Developer ID e notarizado, então abre sem aviso de segurança.
 Requer macOS 13 ou mais recente; o binário é universal (Apple Silicon e Intel).
 
 ### Atualizações
