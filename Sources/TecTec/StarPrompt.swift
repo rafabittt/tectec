@@ -55,11 +55,11 @@ enum StarPrompt {
 
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = "Curtindo o TecTec?"
-        alert.informativeText = "O TecTec é grátis e de código aberto. Uma estrela no GitHub ajuda mais gente a encontrá-lo."
-        alert.addButton(withTitle: "Dar uma estrela no GitHub")
-        alert.addButton(withTitle: "Agora não")
-        alert.addButton(withTitle: "Já dei")
+        alert.messageText = tr("Curtindo o TecTec?")
+        alert.informativeText = tr("O TecTec é grátis e de código aberto. Uma estrela no GitHub ajuda mais gente a encontrá-lo.")
+        alert.addButton(withTitle: tr("Dar uma estrela no GitHub"))
+        alert.addButton(withTitle: tr("Agora não"))
+        alert.addButton(withTitle: tr("Já dei"))
 
         switch alert.runModal() {
         case .alertFirstButtonReturn:

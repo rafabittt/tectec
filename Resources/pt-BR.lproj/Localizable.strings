@@ -1,0 +1,2 @@
+/* TecTec: português do Brasil. O código já usa o texto em português como chave,
+   então este arquivo fica vazio. Ele precisa existir para o macOS saber que o app fala português. */
