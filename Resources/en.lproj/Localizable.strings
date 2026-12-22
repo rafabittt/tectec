@@ -1,30 +1,29 @@
 /* TecTec: English. Each key is the Portuguese text used in the code. */
 
 /* Menu */
-"TecTec — sem permissão" = "TecTec — no permission";
-"Permitir “Monitoramento de Entrada”…" = "Allow “Input Monitoring”…";
+"Permitir Monitoramento de Entrada…" = "Allow Input Monitoring…";
 "Atenção" = "Warning";
-"Reiniciar TecTec" = "Restart TecTec";
-"Sons ativados" = "Sounds on";
+"Já permiti, reiniciar o TecTec" = "I Allowed It, Restart TecTec";
+"Sons ativados" = "Sounds On";
 "Lineares" = "Linear";
 "Táteis" = "Tactile";
 "Clicky" = "Clicky";
-"Clássicos especiais" = "Special classics";
-"Pacotes personalizados" = "Custom packs";
-"Nenhum pacote ainda" = "No packs yet";
+"Clássicos especiais" = "Special Classics";
+"Pacotes personalizados" = "Custom Packs";
+"Nenhum pacote ainda" = "No Packs Yet";
 "Abrir pasta de pacotes…" = "Open Packs Folder…";
 "Tocar prévia" = "Play Preview";
 "Aumentar volume" = "Volume Up";
 "Diminuir volume" = "Volume Down";
 "Opções" = "Options";
-"Áudio espacial (posição da tecla)" = "Spatial audio (key position)";
-"Som 3D no fone de ouvido" = "3D sound on headphones";
-"Com fone, o som parece vir do lugar da tecla, como num teclado de verdade (áudio 3D, HRTF)." = "With headphones, each sound seems to come from the key’s position, like a real keyboard (3D audio, HRTF).";
-"Volume fixo (ignora o volume do Mac)" = "Fixed volume (ignores the Mac volume)";
+"Som vem do lado da tecla" = "Sound Comes From the Key’s Side";
+"Som 3D no fone de ouvido" = "3D Sound on Headphones";
+"Com fone, o som parece vir do lugar da tecla, como num teclado de verdade." = "With headphones, each sound seems to come from the key’s position, like a real keyboard.";
+"Manter o volume quando o do Mac mudar" = "Keep the Volume When the Mac’s Changes";
 "O TecTec compensa quando você muda o volume do Mac, e o teclado continua soando igual. Ajuste o volume dele pela barra acima." = "TecTec compensates when you change the Mac volume, so the keyboard keeps sounding the same. Set its volume with the slider above.";
-"Variação aleatória de tom" = "Random pitch variation";
-"Som ao soltar a tecla" = "Sound on key release";
-"Ignorar tecla segurada (repetição)" = "Ignore held keys (repeat)";
+"Variação aleatória de tom" = "Random Pitch Variation";
+"Som ao soltar a tecla" = "Sound on Key Release";
+"Não repetir com a tecla segurada" = "Don’t Repeat While a Key Is Held";
 "Abrir ao iniciar o Mac" = "Open at Login";
 "Procurar atualizações…" = "Check for Updates…";
 "Sobre o TecTec" = "About TecTec";
@@ -32,10 +31,10 @@
 
 /* Volume */
 "Volume do TecTec" = "TecTec volume";
-"Volume do TecTec. 100% = som original; acima disso o TecTec reforça o som. Com “Volume fixo” ligado, mudar o volume do Mac não altera o TecTec." = "TecTec volume. 100% = original sound; above that, TecTec boosts it. With “Fixed volume” on, changing the Mac volume doesn’t affect TecTec.";
+"Volume do TecTec. 100% = som original; acima disso o TecTec reforça o som. Com “Manter o volume quando o do Mac mudar” ligado, mudar o volume do Mac não altera o TecTec." = "TecTec volume. 100% = original sound; above that, TecTec boosts it. With “Keep the Volume When the Mac’s Changes” on, changing the Mac volume doesn’t affect TecTec.";
 
 /* Menu bar icon (VoiceOver) */
-"TecTec sem permissão" = "TecTec without permission";
+"TecTec sem permissão" = "TecTec Without Permission";
 "TecTec, sem permissão" = "TecTec, no permission";
 "TecTec, sons desativados" = "TecTec, sounds off";
 
@@ -78,8 +77,8 @@
 
 /* Update notice (1.0.4) */
 ", atualização disponível" = ", update available";
-"Atualizar para a versão %@ e reiniciar" = "Update to version %@ and restart";
-"Atualizar para a versão %@ e reiniciar…" = "Update to version %@ and restart…";
+"Atualizar para a versão %@ e reiniciar" = "Update to Version %@ and Restart";
+"Atualizar para a versão %@ e reiniciar…" = "Update to Version %@ and Restart…";
 "A versão nova já foi baixada" = "The new version is already downloaded";
 "Há uma versão nova do TecTec" = "A new version of TecTec is available";
 "Atualização" = "Update";
@@ -88,5 +87,4 @@
 "Curtindo o TecTec?" = "Enjoying TecTec?";
 "O TecTec é grátis e de código aberto. Uma estrela no GitHub ajuda mais gente a encontrá-lo." = "TecTec is free and open source. A star on GitHub helps more people find it.";
 "Dar uma estrela no GitHub" = "Star on GitHub";
-"Agora não" = "Not now";
 "Já dei" = "I already did";

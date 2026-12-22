@@ -20,6 +20,7 @@ let package = Package(
                 // Sparkle.framework fica em TecTec.app/Contents/Frameworks
                 .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"]),
             ]
-        )
+        ),
+        .testTarget(name: "TecTecTests", dependencies: ["TecTec"], path: "Tests"),
     ]
 )

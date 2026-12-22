@@ -241,19 +241,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(.separator())
         }
 
-        let header = NSMenuItem(title: keys.isRunning ? "TecTec · by rafabittt" : tr("TecTec — sem permissão"), action: nil, keyEquivalent: "")
+        let header = NSMenuItem(title: keys.isRunning ? "TecTec · by rafabittt" : tr("TecTec sem permissão"), action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
 
         if !keys.isRunning {
-            let allow = item(tr("Permitir “Monitoramento de Entrada”…"), #selector(openPermissions))
+            let allow = item(tr("Permitir Monitoramento de Entrada…"), #selector(openPermissions))
             allow.image = NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: tr("Atenção"))
             menu.addItem(allow)
-            menu.addItem(item(tr("Reiniciar TecTec"), #selector(relaunch)))
+            menu.addItem(item(tr("Já permiti, reiniciar o TecTec"), #selector(relaunch)))
         }
 
         let toggle = item(tr("Sons ativados"), #selector(toggleEnabled), key: "")
-        toggle.state = settings.enabled ? .on : .off
+        toggle.state = settings.enabled && keys.isRunning ? .on : .off
+        // nothing plays without the permission, so the menu can't say that sounds are on
+        if !keys.isRunning { toggle.action = nil }
         menu.addItem(toggle)
         menu.addItem(.separator())
 
@@ -297,22 +299,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
         menu.addItem(volumeItem())
-        // the slider inside a menu is hard to reach by keyboard or VoiceOver: same control as menu items
-        menu.addItem(volumeStep(tr("Aumentar volume"), +1, NSUpArrowFunctionKey))
-        menu.addItem(volumeStep(tr("Diminuir volume"), -1, NSDownArrowFunctionKey))
 
         let opts = NSMenuItem(title: tr("Opções"), action: nil, keyEquivalent: "")
         let om = NSMenu()
-        om.addItem(check(tr("Áudio espacial (posição da tecla)"), settings.spatial, #selector(toggleSpatial)))
+        // the slider inside a menu is hard to reach by keyboard or VoiceOver: same control as menu items
+        om.addItem(volumeStep(tr("Aumentar volume"), +1, NSUpArrowFunctionKey))
+        om.addItem(volumeStep(tr("Diminuir volume"), -1, NSDownArrowFunctionKey))
+        om.addItem(.separator())
+        om.addItem(check(tr("Som vem do lado da tecla"), settings.spatial, #selector(toggleSpatial)))
         let headphones = check(tr("Som 3D no fone de ouvido"), settings.headphones, #selector(toggleHeadphones))
-        headphones.toolTip = tr("Com fone, o som parece vir do lugar da tecla, como num teclado de verdade (áudio 3D, HRTF).")
+        headphones.toolTip = tr("Com fone, o som parece vir do lugar da tecla, como num teclado de verdade.")
         om.addItem(headphones)
-        let fixed = check(tr("Volume fixo (ignora o volume do Mac)"), settings.fixedVolume, #selector(toggleFixedVolume))
+        let fixed = check(tr("Manter o volume quando o do Mac mudar"), settings.fixedVolume, #selector(toggleFixedVolume))
         fixed.toolTip = tr("O TecTec compensa quando você muda o volume do Mac, e o teclado continua soando igual. Ajuste o volume dele pela barra acima.")
         om.addItem(fixed)
         om.addItem(check(tr("Variação aleatória de tom"), settings.pitch, #selector(togglePitch)))
         om.addItem(check(tr("Som ao soltar a tecla"), settings.upSounds, #selector(toggleUp)))
-        om.addItem(check(tr("Ignorar tecla segurada (repetição)"), settings.ignoreRepeats, #selector(toggleRepeats)))
+        om.addItem(check(tr("Não repetir com a tecla segurada"), settings.ignoreRepeats, #selector(toggleRepeats)))
         om.addItem(.separator())
         om.addItem(check(tr("Abrir ao iniciar o Mac"), SMAppService.mainApp.status == .enabled, #selector(toggleLogin)))
         opts.submenu = om
@@ -376,29 +379,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var lastVolumeTick = Date.distantPast
 
     private func volumeItem() -> NSMenuItem {
-        let view = NSView(frame: NSRect(x: 0, y: 0, width: 280, height: 30))
-        let low = NSImageView(frame: NSRect(x: 16, y: 7, width: 16, height: 16))
-        low.image = NSImage(systemSymbolName: "speaker.fill", accessibilityDescription: nil)
-        low.contentTintColor = .secondaryLabelColor
         let slider = NSSlider(value: Double(settings.volumeLevel), minValue: 0, maxValue: 1, target: self, action: #selector(volumeChanged(_:)))
-        slider.frame = NSRect(x: 38, y: 5, width: 172, height: 20)
         slider.isContinuous = true
-        // marquinha no som original (100%)
-        slider.numberOfTickMarks = 4
-        slider.allowsTickMarkValuesOnly = false
-        slider.toolTip = tr("Volume do TecTec. 100% = som original; acima disso o TecTec reforça o som. Com “Volume fixo” ligado, mudar o volume do Mac não altera o TecTec.")
+        slider.toolTip = tr("Volume do TecTec. 100% = som original; acima disso o TecTec reforça o som. Com “Manter o volume quando o do Mac mudar” ligado, mudar o volume do Mac não altera o TecTec.")
         slider.setAccessibilityLabel(tr("Volume do TecTec"))
         slider.setAccessibilityValueDescription("\(Volume.percent(settings.volumeLevel))%")
         volumeSlider = slider
         let label = NSTextField(labelWithString: "\(Volume.percent(settings.volumeLevel))%")
-        label.frame = NSRect(x: 214, y: 6, width: 52, height: 18)
         label.alignment = .right
         label.font = .monospacedDigitSystemFont(ofSize: NSFont.smallSystemFontSize, weight: .medium)
         label.textColor = .secondaryLabelColor
         volumeLabel = label
-        view.addSubview(low); view.addSubview(slider); view.addSubview(label)
         let mi = NSMenuItem()
-        mi.view = view
+        let row = VolumeRow(slider: slider, label: label)
+        // macOS only keeps the ✓ column when some item has a ✓; here only "Sons ativados" can have it
+        if !(settings.enabled && keys.isRunning) { row.textColumn = 17 }
+        mi.view = row
         return mi
     }
 

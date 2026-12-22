@@ -76,8 +76,9 @@ enum CustomPacks {
             let sr = SoundEngine.sampleRate
             for (k, v) in defines {
                 guard let hook = Int(k), let mac = hookToMac[hook], let arr = v as? [Double], arr.count >= 2 else { continue }
-                let a = max(0, Int(arr[0] / 1000 * sr)), len = Int(arr[1] / 1000 * sr)
-                let b = min(all.count, a + len)
+                // the numbers come from a file someone else made: keep them inside the recording
+                let end = Double(all.count)
+                let a = Int(min(max(arr[0] / 1000 * sr, 0), end)), b = Int(min(max((arr[0] + arr[1]) / 1000 * sr, 0), end))
                 guard b > a else { continue }
                 bank.keys[mac] = (SoundEngine.makeBuffer(Array(all[a..<b])), nil)
             }
@@ -92,12 +93,17 @@ enum CustomPacks {
         if url.pathExtension.lowercased() == "ogg" { throw PackError.ogg }
         let file = try AVAudioFile(forReading: url)
         let fmt = file.processingFormat
-        guard let buf = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: AVAudioFrameCount(file.length)) else { throw PackError.empty }
-        try file.read(into: buf)
-        let n = Int(buf.frameLength), ch = Int(fmt.channelCount)
-        guard let data = buf.floatChannelData, n > 0 else { throw PackError.empty }
-        var mono = [Float](repeating: 0, count: n)
-        for c in 0..<ch { for i in 0..<n { mono[i] += data[c][i] / Float(ch) } }
+        let ch = Int(fmt.channelCount)
+        guard file.length > 0, let buf = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: 48_000) else { throw PackError.empty }
+        var mono: [Float] = []
+        // one read may return only part of the file, so read until the end
+        while file.framePosition < file.length {
+            try file.read(into: buf)
+            guard buf.frameLength > 0, let data = buf.floatChannelData else { break }
+            mono += (0..<Int(buf.frameLength)).map { i in (0..<ch).reduce(Float(0)) { $0 + data[$1][i] } / Float(ch) }
+        }
+        let n = mono.count
+        guard n > 0 else { throw PackError.empty }
         let ratio = fmt.sampleRate / SoundEngine.sampleRate
         if abs(ratio - 1) < 0.0001 { return mono }
         let outN = Int(Double(n) / ratio)
