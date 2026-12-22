@@ -83,3 +83,23 @@ import Testing
         }
     }
 }
+
+@Suite("English translation") struct TranslationTests {
+    private static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+
+    @Test("Every text in the code has an English version, once")
+    func complete() throws {
+        let file = Self.root.appendingPathComponent("Resources/en.lproj/Localizable.strings")
+        let english = try #require(NSDictionary(contentsOf: file) as? [String: String])
+        let keys = try String(contentsOf: file, encoding: .utf8).matches(of: #/(?m)^"((?:[^"\\]|\\.)*)" = /#).map { String($0.1) }
+        #expect(keys.count == Set(keys).count)
+        let sources = Self.root.appendingPathComponent("Sources/TecTec")
+        for name in try FileManager.default.contentsOfDirectory(atPath: sources.path) where name.hasSuffix(".swift") {
+            let code = try String(contentsOf: sources.appendingPathComponent(name), encoding: .utf8)
+            for call in code.matches(of: #/\btr\("((?:[^"\\]|\\.)*)"/#) {
+                let key = call.1.replacingOccurrences(of: "\\n", with: "\n")
+                #expect(english[key] != nil, "\(name): \(key)")
+            }
+        }
+    }
+}
