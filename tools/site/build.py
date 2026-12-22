@@ -142,7 +142,7 @@ EN = dict(
     f_priv=("Listens, never keeps", "It hears keys to play a sound and nothing else. Nothing is recorded or sent, and password fields never reach it."),
     f_upd=("Updates itself", "Signed with a Developer ID and notarized. When a new version ships, TecTec tells you and installs it."),
     f_var=("Never sounds repetitive", "Every press varies the pitch a little, like a real keyboard. Release sounds can be turned off."),
-    f_pack=("Bring your own sounds", "Drop a Mechvibes pack or a folder of per-key sounds into the packs folder (in the menu: Custom packs › Open Packs Folder…) and it shows up in the menu. WAV, MP3, M4A, AIFF and CAF; .ogg isn’t supported yet."),
+    f_pack=("Bring your own sounds", "Drop a Mechvibes pack or a folder of per-key sounds into the packs folder (in the menu: Custom Packs › Open Packs Folder…) and it shows up in the menu. WAV, MP3, M4A, AIFF and CAF; .ogg isn’t supported yet."),
     f_oss=("Open source", "MIT licensed: read it, change it and send improvements. No account, no ads and no usage data collected. The sounds come from the kbsim project, also MIT."),
     i_kicker="Install", i_h="Three steps and you’re done.",
     steps=[("Download and drag", "Open the DMG and drag TecTec to Applications."),
