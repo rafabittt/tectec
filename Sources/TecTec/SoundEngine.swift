@@ -44,6 +44,10 @@ final class SoundEngine {
     private var voices: [AVAudioPlayerNode] = []
     private var nextVoice = 0
     private let voiceCount = 24
+    private let idlePause: TimeInterval
+    private var idleTimer: Timer?
+    private var lastPlay = Date()
+    var isRunning: Bool { engine.isRunning }
 
     /// Sons como foram carregados; `boosted` é a versão com o volume do TecTec aplicado.
     var bank: SoundBank {
@@ -60,7 +64,8 @@ final class SoundEngine {
     var headphones = false { didSet { applyRendering() } }
     var pitchVariation = true
 
-    init() {
+    init(idlePause: TimeInterval = 30) {
+        self.idlePause = idlePause
         engine.attach(environment)
         engine.connect(environment, to: engine.mainMixerNode, format: nil)
         environment.listenerPosition = AVAudio3DPoint(x: 0, y: 0, z: 0)
@@ -89,9 +94,24 @@ final class SoundEngine {
             if !engine.isRunning { try engine.start() }
             lowerLatency()
             for v in voices where !v.isPlaying { v.play() }
+            scheduleIdlePause()
         } catch {
             NSLog("TecTec: falha ao iniciar áudio: \(error)")
         }
+    }
+
+    /// Running audio keeps the Mac from sleeping by itself, even in silence. After a while without a
+    /// key the engine pauses; the next key turns it back on (about 30 ms, measured, on that key only).
+    private func scheduleIdlePause() {
+        guard idleTimer == nil else { return }
+        lastPlay = Date()
+        idleTimer = Timer.scheduledTimer(withTimeInterval: idlePause, repeats: true) { [weak self] timer in
+            guard let self, Date().timeIntervalSince(self.lastPlay) >= self.idlePause else { return }
+            timer.invalidate()
+            self.idleTimer = nil
+            self.engine.pause()
+        }
+        idleTimer?.tolerance = idlePause / 10
     }
 
     /// Buffer de saída pequeno = som "instantâneo" ao apertar a tecla.
@@ -154,6 +174,9 @@ final class SoundEngine {
 
     func play(buffer: AVAudioPCMBuffer, pan: Float) {
         if !engine.isRunning { start() }
+        // no output device: playing on a stopped engine would crash the app
+        guard engine.isRunning else { return }
+        lastPlay = Date()
         let v = voices[nextVoice]
         nextVoice = (nextVoice + 1) % voiceCount
         // Posição no "palco": teclas da esquerda soam à esquerda.
