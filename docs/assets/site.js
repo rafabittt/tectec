@@ -142,7 +142,7 @@
     edge();
   }
 
-  // ---------- escolha de switch (seletor, cartões e menu de mentira ficam em sincronia) ----------
+  // ---------- escolha de switch (seletor e menu de mentira ficam em sincronia) ----------
   const nowEl = $("#now");
   function select(id, demo) {
     current = id;
