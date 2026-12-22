@@ -1,6 +1,6 @@
 import AppKit
 
-/// Asks, at most once a day, for a star on GitHub (same rules as Legroom).
+/// Asks for a star on GitHub, at most three times in all and 30 days apart (same rules as Legroom).
 /// TecTec can't see whether someone starred the repository (that would need
 /// their GitHub sign-in), so it stops asking once they press "Dar uma estrela"
 /// or "Já dei". The first day of use is left alone.
@@ -13,6 +13,7 @@ enum StarPrompt {
 
     private static let firstSeenKey = "starPrompt.firstSeen"
     private static let lastShownKey = "starPrompt.lastShown"
+    private static let timesShownKey = "starPrompt.timesShown"
     private static let doneKey = "starPrompt.done"
     /// `--star-prompt` on the command line: shows it the next time the menu closes, ignoring the rules.
     private static let forced = CommandLine.arguments.contains("--star-prompt")
@@ -39,19 +40,24 @@ enum StarPrompt {
     private static func isDue(now: Date = .now) -> Bool {
         let defaults = UserDefaults.standard
         if defaults.bool(forKey: doneKey) { return false }
-        let calendar = Calendar.current
         guard let firstSeen = defaults.object(forKey: firstSeenKey) as? Date else {
             defaults.set(now, forKey: firstSeenKey)
             return false
         }
-        if calendar.isDate(firstSeen, inSameDayAs: now) { return false }
-        if let last = defaults.object(forKey: lastShownKey) as? Date,
-           calendar.isDate(last, inSameDayAs: now) { return false }
-        return true
+        let lastShown = defaults.object(forKey: lastShownKey) as? Date
+        return StarPromptSchedule.isDue(firstSeen: firstSeen, lastShown: lastShown,
+                                        timesShown: StarPromptSchedule.timesShown(saved: defaults.object(forKey: timesShownKey) as? Int,
+                                                                                                  firstSeen: firstSeen, lastShown: lastShown),
+                                        now: now)
     }
 
     private static func show() {
-        UserDefaults.standard.set(Date.now, forKey: lastShownKey)
+        let defaults = UserDefaults.standard
+        let before = StarPromptSchedule.timesShown(saved: defaults.object(forKey: timesShownKey) as? Int,
+                                                   firstSeen: defaults.object(forKey: firstSeenKey) as? Date,
+                                                   lastShown: defaults.object(forKey: lastShownKey) as? Date)
+        defaults.set(before + 1, forKey: timesShownKey)
+        defaults.set(Date.now, forKey: lastShownKey)
 
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
@@ -68,7 +74,7 @@ enum StarPrompt {
         case .alertThirdButtonReturn:
             UserDefaults.standard.set(true, forKey: doneKey)
         default:
-            break   // Agora não: asks again another day
+            break   // Agora não: asks again in 30 days, three times in all
         }
     }
 }
