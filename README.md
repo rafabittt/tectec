@@ -95,6 +95,10 @@ Resources/Switches/   gravações (kbsim, MIT)
 Resources/AppIcon.icns  ícone (gerado por scripts/make-icon.swift)
 ```
 
+## Mais apps grátis · More free apps
+
+Outros apps de Mac grátis e open source do mesmo autor / Other free, open-source Mac apps by the same author: [rafabittt.github.io](https://rafabittt.github.io/).
+
 ## Licença e créditos
 
 - Código: [MIT](LICENSE).
