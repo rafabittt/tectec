@@ -10,7 +10,6 @@ final class KeyMonitor {
 
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
-    private var pressed = Set<UInt16>()
 
     var isRunning: Bool { tap != nil }
 
@@ -46,17 +45,14 @@ final class KeyMonitor {
         63: 0x800000,              // fn (maskSecondaryFn)
     ]
 
-    fileprivate func handle(type: CGEventType, event: CGEvent) {
+    func handle(type: CGEventType, event: CGEvent) {
         let code = UInt16(event.getIntegerValueField(.keyboardEventKeycode))
         switch type {
         case .keyDown:
             let isRepeat = event.getIntegerValueField(.keyboardEventAutorepeat) != 0
             if isRepeat && ignoreRepeats { return }
-            if pressed.contains(code) && !isRepeat { return }
-            pressed.insert(code)
             onKey?(code, true)
         case .keyUp:
-            pressed.remove(code)
             onKey?(code, false)
         case .flagsChanged:
             if code == 57 { // caps lock: cada evento = um toque completo
@@ -65,9 +61,7 @@ final class KeyMonitor {
                 return
             }
             guard let bit = Self.modifierBits[code] else { return }
-            let down = event.flags.rawValue & bit != 0
-            if down { pressed.insert(code) } else { pressed.remove(code) }
-            onKey?(code, down)
+            onKey?(code, event.flags.rawValue & bit != 0)
         default:
             break
         }
