@@ -25,8 +25,8 @@ Fica na barra de menus e toca um som de switch mecânico a cada tecla.
   - *Clicky*: Cherry MX Blue, Kailh Box Navy, SKCM Blue Alps
   - *Clássicos especiais*: Buckling Spring (IBM Model M), Topre
 - Som de apertar e de soltar gravados separadamente, um por fileira do teclado; Espaço, Enter e Backspace têm gravação própria (menos no MX Blue, que usa a fileira de baixo).
-- **Áudio espacial** pelo layout físico ABNT2: Ç, ~, ´ e a tecla /? ficam no lugar certo. Também tem o modo HRTF para fone de ouvido.
-- Variação aleatória de tom, volume, opção de ignorar tecla segurada e de abrir ao iniciar o Mac.
+- **Som vem do lado da tecla** (em inglês, *Sound Comes From the Key’s Side*): áudio espacial pelo layout físico ABNT2: Ç, ~, ´ e a tecla /? ficam no lugar certo. Também tem o modo HRTF para fone de ouvido.
+- Variação aleatória de tom, volume, opções **Não repetir com a tecla segurada** (*Don’t Repeat While a Key Is Held*) e abrir ao iniciar o Mac.
 - **Pacotes personalizados** em `~/Library/Application Support/TecTec/Pacotes/<Nome>/`:
   - arquivos `<código>-down.wav` e `<código>-up.wav` (códigos uiohook: 30 = A, 57 = espaço, 28 = Enter, 39 = Ç…) com `default-down.wav` opcional; ou
   - pacotes do **Mechvibes** (`config.json`, tipos single e multi). Formatos: wav, mp3, m4a, aiff e caf. O macOS não lê `.ogg`.
@@ -38,7 +38,7 @@ Fica na barra de menus e toca um som de switch mecânico a cada tecla.
 2. Abra o app. Um ícone com Ç aparece na barra de menus.
 3. O macOS pede a permissão **Monitoramento de Entrada**: ative o TecTec em
    *Ajustes do Sistema → Privacidade e Segurança → Monitoramento de Entrada*.
-   Se o ícone continuar com ⚠️, use **Reiniciar TecTec** no menu.
+   Se o ícone continuar com ⚠️, use **Já permiti, reiniciar o TecTec** (*I Allowed It, Restart TecTec*) no menu.
 
 O app é assinado com Developer ID e notarizado, então abre sem aviso de segurança.
 Requer macOS 13 ou mais recente; o binário é universal (Apple Silicon e Intel).
@@ -94,6 +94,10 @@ tools/appcast.py      adiciona a versão ao feed do Sparkle
 Resources/Switches/   gravações (kbsim, MIT)
 Resources/AppIcon.icns  ícone (gerado por scripts/make-icon.swift)
 ```
+
+## Mais apps grátis · More free apps
+
+Outros apps de Mac grátis e open source do mesmo autor / Other free, open-source Mac apps by the same author: [rafabittt.github.io](https://rafabittt.github.io/).
 
 ## Licença e créditos
 
