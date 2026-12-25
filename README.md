@@ -1,8 +1,8 @@
 <p align="center"><img src="Resources/icon-1024.png" width="160" alt="Ícone do TecTec: tecla amarela com Ç"></p>
 
-<h1 align="center">TecTec 🇧🇷</h1>
+<h1 align="center">TecTec: som de teclado mecânico no Mac 🇧🇷</h1>
 
-<p align="center">Som de teclado mecânico grátis no Mac, feito para o teclado ABNT2. Uma alternativa gratuita e open source ao Klack.<br><em>Free, open-source mechanical keyboard sounds for macOS: a free Klack alternative, made for the Brazilian ABNT2 layout.</em></p>
+<p align="center">App grátis e open source que toca um switch mecânico de verdade a cada tecla. Feito para o teclado ABNT2, e nada do que você digita é guardado.<br><em>Free, open-source mechanical keyboard sounds for Mac. Nothing you type is stored.</em></p>
 
 <p align="center">
   <a href="https://github.com/rafabittt/tectec/releases/latest"><b>Baixar / Download</b></a> ·
@@ -15,9 +15,9 @@
 Fica na barra de menus e toca um som de switch mecânico a cada tecla.
 É uma alternativa gratuita e open source ao [Klack](https://tryklack.com/), que é um app pago ([Mac App Store](https://apps.apple.com/us/app/klack/id6446206067), conferido em dezembro de 2026). O código é próprio e os sons são **gravações reais de 13 switches** do projeto open source [kbsim](https://github.com/tplai/kbsim) (licença MIT, © Thomas Lai; ver `Resources/Switches/LICENSE-kbsim.txt`). Nenhum som ou arquivo do Klack foi usado, e o TecTec não tem relação com o Klack nem com o desenvolvedor dele.
 
-**In English:** TecTec is a free, open-source alternative to Klack for macOS. It lives in the menu bar and plays real mechanical switch recordings (13 switches) on every key press, with spatial sound mapped to the keyboard. Not affiliated with Klack.
+**In English:** TecTec is a free, open-source alternative to Klack for macOS. It lives in the menu bar and plays real mechanical switch recordings (13 switches) on every key press, with spatial sound mapped to the keyboard. It stores and sends nothing you type, and password fields never reach it. Requires macOS 13 or later. Not affiliated with Klack. [Try the sounds in your browser](https://rafabitt.com.br/tectec/en/).
 
-## Recursos (som de teclado mecânico no Mac)
+## Recursos
 
 - **13 switches reais**, agrupados por tipo:
   - *Lineares*: NovelKeys Cream, Gateron Black Ink, Gateron Red Ink, Cherry MX Black, Alpaca, Turquoise Tealios
@@ -30,9 +30,14 @@ Fica na barra de menus e toca um som de switch mecânico a cada tecla.
 - **Pacotes personalizados** em `~/Library/Application Support/TecTec/Pacotes/<Nome>/`:
   - arquivos `<código>-down.wav` e `<código>-up.wav` (códigos uiohook: 30 = A, 57 = espaço, 28 = Enter, 39 = Ç…) com `default-down.wav` opcional; ou
   - pacotes do **Mechvibes** (`config.json`, tipos single e multi). Formatos: wav, mp3, m4a, aiff e caf. O macOS não lê `.ogg`.
-- Campos de senha não disparam som, porque o macOS esconde esses eventos (Secure Input).
 
-## Instalar
+## O TecTec grava o que eu digito?
+
+Não. Ele só percebe qual tecla foi apertada para tocar o som dela, e não guarda nem envia nada.
+Campos de senha não disparam som, porque o macOS esconde esses eventos (Secure Input).
+A escuta fica em [`KeyMonitor.swift`](Sources/TecTec/KeyMonitor.swift), para quem quiser conferir.
+
+## Como colocar som de teclado mecânico no Mac
 
 1. Baixe o **TecTec-x.y.z.dmg** em [Releases](https://github.com/rafabittt/tectec/releases/latest) e arraste o TecTec para Aplicativos.
 2. Abra o app. Um ícone com Ç aparece na barra de menus.
