@@ -13,10 +13,10 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "docs")
-SITE = "https://rafabittt.github.io/tectec/"
+SITE = "https://rafabitt.com.br/tectec/"
 REPO_SLUG = "rafabittt/tectec"
 REPO = "https://github.com/" + REPO_SLUG
-ALL_APPS = "https://rafabittt.github.io/"
+ALL_APPS = "https://rafabitt.com.br/"
 LATEST = REPO + "/releases/latest"
 VERSION = open(os.path.join(ROOT, "version.env")).read().split("VERSION=")[1].split()[0]
 SIZE = "1,9 MB"   # o JavaScript troca pelo tamanho real do último release
