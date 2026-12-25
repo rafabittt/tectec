@@ -55,23 +55,40 @@ SWITCHES = [
 ]
 DEFAULT = "holypanda"
 
+
+def sounds_answer(intro, labels, outro):
+    """Lista os switches por tipo, a partir de SWITCHES, para a resposta das perguntas frequentes."""
+    groups = [f"{label}: " + ", ".join(n for _, n, t, *_ in SWITCHES if t == kind) for kind, label in labels]
+    return f"{intro} {'; '.join(groups)}. {outro}"
+
+
+SOUNDS_PT = sounds_answer(
+    f"São {len(SWITCHES)} switches gravados de verdade.",
+    [("linear", "Lineares"), ("tactile", "táteis"), ("clicky", "clicky"), ("special", "clássicos")],
+    "Dá para ouvir todos nesta página antes de baixar.")
+SOUNDS_EN = sounds_answer(
+    f"{len(SWITCHES)} recorded switches.",
+    [("linear", "Linear"), ("tactile", "tactile"), ("clicky", "clicky"), ("special", "classics")],
+    "You can hear all of them on this page before downloading.")
+
 PT = dict(
     lang="pt-BR", path="", base="", dev="Desenvolvido por", other="en/", other_label="English", other_hreflang="en",
-    title="TecTec: som de teclado mecânico grátis para Mac (ABNT2)",
+    title="App grátis de som de teclado mecânico para Mac | TecTec",
     og_locale="pt_BR", og_locale_alt="en_US", og_img="og.jpg", og_alt="TecTec: Cada tecla, um tec. Teclado mecânico escuro com uma tecla amarela em destaque",
-    desc="Som de teclado mecânico grátis no Mac: 13 switches gravados de verdade, som espacial pelo layout ABNT2. Open source, uma alternativa gratuita ao Klack.",
+    desc="Seu Mac com som de teclado mecânico a cada tecla. 13 switches reais, feito para o ABNT2, grátis e sem guardar o que você digita. Teste no navegador.",
     faq_k="Perguntas", faq_h="Perguntas frequentes",
     faq=[("O TecTec é uma alternativa gratuita ao Klack?", "Sim. O TecTec também toca som de teclado mecânico no Mac, mas é grátis e open source (MIT), com sons próprios do projeto kbsim e o layout ABNT2. O Klack é um app pago, vendido na Mac App Store (conferido em dezembro de 2026). O TecTec não tem relação com o Klack nem com o desenvolvedor dele.", ("Klack na Mac App Store", "https://apps.apple.com/us/app/klack/id6446206067")),
          ("É grátis mesmo?", "Sim. Sem teste, sem assinatura, sem anúncio e sem compra dentro do app. O código está no GitHub com licença MIT.", None),
-         ("O TecTec lê o que eu digito?", "Não guarda nem envia nada. Ele só percebe que uma tecla foi apertada para tocar o som, e campos de senha nem chegam até o app (Secure Input do macOS). Por isso o macOS pede a permissão Monitoramento de Entrada.", None),
-         ("Funciona em teclado que não é ABNT2?", "Funciona em qualquer teclado. No ABNT2, teclas como Ç, ~ e ´ soam no lugar certo; nos outros layouts, o som espacial usa a posição física de cada tecla no mapa ABNT2, que é quase igual.", None),
+         ("O TecTec grava o que eu digito?", "Não. Ele só percebe qual tecla foi apertada para tocar o som dela, e não guarda nem envia nada. É para isso que o macOS pede a permissão Monitoramento de Entrada. Campos de senha nem chegam até o app (Secure Input do macOS), e o código é aberto para quem quiser conferir.", None),
+         ("Quais sons de teclado mecânico vêm no app?", SOUNDS_PT, None),
+         ("Funciona no teclado do MacBook e em outros layouts?", "Sim, em qualquer teclado, do próprio MacBook ou externo. No ABNT2, teclas como Ç, ~ e ´ soam no lugar certo; nos outros layouts, o som espacial usa a posição física de cada tecla no mapa ABNT2, que é quase igual.", None),
          ("Quais Macs são compatíveis?", "macOS 13 ou mais recente, em Macs com Apple Silicon ou Intel.", None)],
     skip="Pular para o conteúdo",
     nav=[("#testar", "Testar"), ("#recursos", "Recursos"), ("#instalar", "Instalar"), ("#faq", "Perguntas")],
     download="Baixar",
     eyebrow="Grátis e open source · macOS 13 ou mais recente",
-    h1="Cada tecla, um <em>tec</em>.",
-    lead="O TecTec fica na barra de menus e toca um switch mecânico de verdade a cada tecla que você aperta. 13 gravações reais e som espacial pelo layout ABNT2.",
+    h1="Cada tecla, um <em>tec</em>.", h1_sub="Som de teclado mecânico no Mac, grátis.",
+    lead="O TecTec é um app de barra de menus que toca um switch mecânico de verdade a cada tecla que você aperta. São 13 gravações reais, com som espacial pelo layout ABNT2, e nada do que você digita é guardado.",
     cta="Baixar para Mac", cta2="Ver no GitHub",
     meta='Versão <span data-version>{v}</span> · <span data-size>{s}</span> · Apple Silicon e Intel · Assinado e notarizado · by <a href="https://github.com/rafabittt">rafabittt</a>',
     hint='Psiu: aperta qualquer tecla. Até o <kbd>Ç</kbd>.',
@@ -93,7 +110,7 @@ PT = dict(
     f_var=("Nunca soa repetido", "Cada toque varia um pouco o tom, como num teclado de verdade. Dá para desligar o som ao soltar a tecla."),
     f_pack=("Seus próprios sons", "Coloque um pacote do Mechvibes ou uma pasta de sons por tecla em Pacotes personalizados › Abrir pasta de pacotes…, e ele aparece no menu. Aceita WAV, MP3, M4A, AIFF e CAF; .ogg ainda não."),
     f_oss=("Código aberto", "Licença MIT: dá para ler, mudar e mandar melhorias. Sem conta, sem anúncio e sem coleta de dados de uso. Os sons são do projeto kbsim, também MIT."),
-    i_kicker="Instalar", i_h="Três passos e pronto.",
+    i_kicker="Instalar", i_h="Como colocar som de teclado mecânico no Mac", i_p="Três passos e pronto.",
     steps=[("Baixe e arraste", "Abra o DMG e arraste o TecTec para a pasta Aplicativos."),
            ("Dê a permissão", "Em Ajustes do Sistema › Privacidade e Segurança › <b>Monitoramento de Entrada</b>, ative o TecTec."),
            ("Escolha seu switch", "Clique no Ç da barra de menus e escolha. Pronto: tec, tec, tec.")],
@@ -107,22 +124,23 @@ PT = dict(
 
 EN = dict(
     lang="en", path="en/", base="../", dev="Developed by", other="../", other_label="Português", other_hreflang="pt-BR",
-    title="TecTec: free Klack alternative for Mac keyboard sounds",
+    title="Free mechanical keyboard sounds for Mac | TecTec",
     og_locale="en_US", og_locale_alt="pt_BR", og_img="og-en.jpg", og_alt="TecTec: Every key, a satisfying tec. Dark mechanical keyboard with one yellow key in focus",
-    desc="Free, open-source mechanical keyboard sounds for Mac: 13 real switch recordings and spatial sound in your menu bar. A free alternative to Klack.",
-    faq_k="FAQ", faq_h="Questions",
+    desc="Hear a real mechanical keyboard as you type on your Mac. 13 switches, free, open source, and nothing you type is stored. Try it in your browser.",
+    faq_k="FAQ", faq_h="Frequently asked questions",
     faq=[("Is TecTec a free alternative to Klack?", "Yes. TecTec also plays mechanical keyboard sounds on your Mac, but it is free and open source (MIT), with its own sounds from the kbsim project. Klack is a paid app sold on the Mac App Store (checked December 2026). TecTec is not affiliated with Klack or its developer.", ("Klack on the Mac App Store", "https://apps.apple.com/us/app/klack/id6446206067")),
          ("Is it really free?", "Yes. No trial, no subscription, no ads and no in-app purchases. The code is on GitHub under the MIT license.", None),
-         ("Does TecTec read what I type?", "It keeps and sends nothing. It only notices that a key was pressed to play the sound, and password fields never reach it (macOS Secure Input). That is why macOS asks for the Input Monitoring permission.", None),
-         ("Does it work with my keyboard layout?", "Yes, with any keyboard. It is tuned for the Brazilian ABNT2 layout, and the spatial sound uses each key’s physical position on the ABNT2 map, which is nearly the same on other layouts.", None),
+         ("Does TecTec record what I type?", "No. It only notices which key was pressed so it can play that key’s sound, and it stores and sends nothing. That is why macOS asks for the Input Monitoring permission. Password fields never reach the app (macOS Secure Input), and the code is open for anyone to check.", None),
+         ("Which mechanical keyboard sounds are included?", SOUNDS_EN, None),
+         ("Does it work with my MacBook keyboard and layout?", "Yes, with any keyboard, built-in or external. It is tuned for the Brazilian ABNT2 layout, and the spatial sound uses each key’s physical position on the ABNT2 map, which is nearly the same on other layouts.", None),
          ("Which Macs does it support?", "macOS 13 or later, on Apple silicon and Intel Macs.", None),
          ("Is the app in English?", "Yes, since version 1.0.6. Macs set to Portuguese show it in Brazilian Portuguese.", None)],
     skip="Skip to content",
     nav=[("#testar", "Try it"), ("#recursos", "Features"), ("#instalar", "Install"), ("#faq", "FAQ")],
     download="Download",
     eyebrow="Free & open source · macOS 13 or later · In English and Portuguese",
-    h1="Every key, a satisfying <em>tec</em>.",
-    lead="TecTec lives in your menu bar and plays a real mechanical switch on every key you press. 13 real recordings, with spatial sound that follows the key’s position.",
+    h1="Every key, a satisfying <em>tec</em>.", h1_sub="Free mechanical keyboard sounds for Mac.",
+    lead="TecTec is a menu bar app that plays a real mechanical switch on every key you press. 13 recorded switches, spatial sound that follows the key’s position, and nothing you type is stored.",
     cta="Download for Mac", cta2="View on GitHub",
     meta='Version <span data-version>{v}</span> · <span data-size>{s}</span> · Apple silicon &amp; Intel · Signed &amp; notarized · by <a href="https://github.com/rafabittt">rafabittt</a>',
     hint="Psst: press any key.",
@@ -144,7 +162,7 @@ EN = dict(
     f_var=("Never sounds repetitive", "Every press varies the pitch a little, like a real keyboard. Release sounds can be turned off."),
     f_pack=("Bring your own sounds", "Drop a Mechvibes pack or a folder of per-key sounds into the packs folder (in the menu: Custom Packs › Open Packs Folder…) and it shows up in the menu. WAV, MP3, M4A, AIFF and CAF; .ogg isn’t supported yet."),
     f_oss=("Open source", "MIT licensed: read it, change it and send improvements. No account, no ads and no usage data collected. The sounds come from the kbsim project, also MIT."),
-    i_kicker="Install", i_h="Three steps and you’re done.",
+    i_kicker="Install", i_h="How to get mechanical keyboard sounds on your Mac", i_p="Three steps and you’re done.",
     steps=[("Download and drag", "Open the DMG and drag TecTec to Applications."),
            ("Grant permission", "In System Settings › Privacy &amp; Security › <b>Input Monitoring</b>, turn TecTec on."),
            ("Pick your switch", "Click the Ç in the menu bar and choose. That’s it: tec, tec, tec.")],
@@ -215,10 +233,10 @@ def page(L):
         return f"<details><summary>{e(q)}</summary><p>{e(a)}{link}</p></details>"
     faq = "".join(faq_item(*x) for x in L["faq"])
     ld = json.dumps({"@context": "https://schema.org", "@graph": [{
-        "@type": "SoftwareApplication", "name": "TecTec", "description": L["desc"], "url": url, "inLanguage": L["lang"],
+        "@type": "SoftwareApplication", "name": "TecTec", "description": L["desc"], "url": url, "inLanguage": ["pt-BR", "en"],
         "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": LATEST, "softwareVersion": VERSION,
-        "license": "https://opensource.org/licenses/MIT", "codeRepository": REPO, "image": SITE + "assets/" + L["og_img"],
+        "license": "https://opensource.org/licenses/MIT", "sameAs": REPO, "featureList": [L[k][0] for k in ("f_photo", "f_abnt", "f_bar", "f_priv", "f_pack", "f_oss")], "image": SITE + "assets/" + L["og_img"],
         "author": {"@type": "Person", "name": "Rafael Bittencourt", "alternateName": "rafabittt", "url": "https://github.com/rafabittt"},
     }, {
         "@type": "FAQPage", "inLanguage": L["lang"],
@@ -237,7 +255,7 @@ def page(L):
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="pt-BR" href="{SITE}">
 <link rel="alternate" hreflang="en" href="{SITE}en/">
-<link rel="alternate" hreflang="x-default" href="{SITE}">
+<link rel="alternate" hreflang="x-default" href="{SITE}en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TecTec">
 <meta property="og:locale" content="{L['og_locale']}"><meta property="og:locale:alternate" content="{L['og_locale_alt']}">
@@ -274,7 +292,7 @@ def page(L):
   <div class="wrap">
     <div class="hero-in">
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>{e(L['eyebrow'])}</span>
-      <h1>{L['h1']}</h1>
+      <h1>{L['h1']} <span class="sub">{e(L['h1_sub'])}</span></h1>
       <p class="lead">{e(L['lead'])}</p>
       <div class="ctas">
         <a class="btn btn-primary" href="{LATEST}" data-download>{APPLE}{e(L['cta'])}</a>
@@ -321,6 +339,7 @@ def page(L):
     <div class="head reveal">
       <span class="kicker">{e(L['i_kicker'])}</span>
       <h2>{e(L['i_h'])}</h2>
+      <p>{e(L['i_p'])}</p>
     </div>
     <div class="steps">{steps}</div>
   </div>
@@ -339,7 +358,7 @@ def page(L):
 <section class="final">
   <div class="bg" aria-hidden="true"><img src="{b}assets/cta.webp" alt="" width="1800" height="1019" loading="lazy"></div>
   <div class="wrap">
-    <img class="icon" src="{b}assets/icon-512.png" alt="" width="104" height="104">
+    <img class="icon" src="{b}assets/icon-512.png" alt="" width="104" height="104" loading="lazy">
     <h2>{e(L['fin_h'])}</h2>
     <p>{e(L['fin_p'])}</p>
     <div class="ctas">
@@ -369,7 +388,7 @@ def main():
     for L in (PT, EN):
         with open(os.path.join(OUT, L["path"], "index.html"), "w") as f:
             f.write(page(L))
-    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{p}"/>' for h, p in (("pt-BR", ""), ("en", "en/"), ("x-default", "")))
+    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{p}"/>' for h, p in (("pt-BR", ""), ("en", "en/"), ("x-default", "en/")))
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                 f'  <url><loc>{SITE}</loc>{alts}</url>\n  <url><loc>{SITE}en/</loc>{alts}</url>\n</urlset>\n')

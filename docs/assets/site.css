@@ -86,6 +86,7 @@ button { font: inherit; color: inherit; }
 .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--y); }
 .hero h1 { font-size: clamp(46px, 7.4vw, 92px); line-height: .98; font-weight: 750; margin: 22px 0 20px; }
 .hero h1 em { font-style: normal; color: var(--y); position: relative; display: inline-block; }
+.hero h1 .sub { display: block; margin-top: 18px; font-size: clamp(21px, 2.7vw, 32px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
 .hero h1 em.hit { animation: hit .22s var(--ease); }
 @keyframes hit { 40% { transform: translateY(.06em) scale(.97); } }
 .hero .lead { font-size: clamp(17px, 2vw, 20px); color: #d6d6d1; max-width: 540px; }
