@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://github.com/rafabittt/tectec/releases/latest"><b>Baixar / Download</b></a> ·
-  <a href="https://rafabittt.github.io/tectec/">Site (teste o som no navegador)</a> ·
-  <a href="https://rafabittt.github.io/tectec/en/">Website in English</a> ·
+  <a href="https://rafabitt.com.br/tectec/">Site (teste o som no navegador)</a> ·
+  <a href="https://rafabitt.com.br/tectec/en/">Website in English</a> ·
   macOS 13+ · Apple Silicon e Intel
 </p>
 
@@ -97,7 +97,7 @@ Resources/AppIcon.icns  ícone (gerado por scripts/make-icon.swift)
 
 ## Mais apps grátis · More free apps
 
-Outros apps de Mac grátis e open source do mesmo autor / Other free, open-source Mac apps by the same author: [rafabittt.github.io](https://rafabittt.github.io/).
+Outros apps de Mac grátis e open source do mesmo autor / Other free, open-source Mac apps by the same author: [rafabitt.com.br](https://rafabitt.com.br/).
 
 ## Licença e créditos
 
