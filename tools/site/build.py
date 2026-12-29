@@ -10,6 +10,7 @@ e docs/assets/site.js; os sons do teste ficam em docs/sounds/. Sem dependências
 import html
 import json
 import os
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "docs")
@@ -19,7 +20,10 @@ REPO = "https://github.com/" + REPO_SLUG
 ALL_APPS = "https://rafabitt.com.br/"
 LATEST = REPO + "/releases/latest"
 VERSION = open(os.path.join(ROOT, "version.env")).read().split("VERSION=")[1].split()[0]
-SIZE = "1,9 MB"   # o JavaScript troca pelo tamanho real do último release
+# Mesmo DMG publicado que o atualizador oferece, mesmo se a API estiver fora.
+DMG = ET.parse(os.path.join(ROOT, "appcast.xml")).find("channel/item/enclosure")
+SIZE = f'{int(DMG.attrib["length"]) / 1_000_000:.1f} MB'.replace(".", ",")
+LASTMOD = "2026-12-29"  # atualizar quando mudar o conteúdo das páginas
 
 APPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.2 6.33c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21z"/></svg>'
 GITHUB = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>'
@@ -391,7 +395,7 @@ def main():
     alts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{p}"/>' for h, p in (("pt-BR", ""), ("en", "en/"), ("x-default", "en/")))
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-                f'  <url><loc>{SITE}</loc>{alts}</url>\n  <url><loc>{SITE}en/</loc>{alts}</url>\n</urlset>\n')
+                f'  <url><loc>{SITE}</loc><lastmod>{LASTMOD}</lastmod>{alts}</url>\n  <url><loc>{SITE}en/</loc><lastmod>{LASTMOD}</lastmod>{alts}</url>\n</urlset>\n')
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()

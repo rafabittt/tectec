@@ -71,6 +71,30 @@ import Testing
 }
 
 @Suite("Sound engine") struct SoundEngineTests {
+    @Test("Overlapping keys stay within stereo output range", arguments: [false, true])
+    func outputPeak(headphones: Bool) throws {
+        let engine = AVAudioEngine()
+        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 2))
+        try engine.enableManualRenderingMode(.offline, format: format, maximumFrameCount: 4096)
+        let sound = SoundEngine(engine: engine)
+        sound.headphones = headphones
+        sound.pitchVariation = false
+        sound.level = 1
+        let click = SoundEngine.makeBuffer((0..<960).map { sin(Float($0) * 0.2) * 0.85 })
+        sound.bank = SoundBank(fallback: (click, nil))
+        for _ in 0..<6 { sound.play(keyCode: 0, isDown: true) }
+
+        let output = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4096))
+        let status = try engine.renderOffline(4096, to: output)
+        #expect(status == .success)
+        let data = try #require(output.floatChannelData)
+        for channel in 0..<2 {
+            let samples = UnsafeBufferPointer(start: data[channel], count: Int(output.frameLength))
+            #expect(samples.contains { abs($0) > 0.01 })
+            #expect(samples.allSatisfy { abs($0) <= 1 })
+        }
+    }
+
     @Test("Goes quiet by itself, so the Mac can sleep, and comes back on the next key",
           .enabled(if: SoundEngine().isRunning, "needs a Mac with sound output"))
     func idlePause() async throws {

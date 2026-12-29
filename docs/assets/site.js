@@ -194,7 +194,7 @@
     const dmg = (rel.assets || []).find(a => a.name.endsWith(".dmg"));
     if (v) $$("[data-version]").forEach(el => el.textContent = v);
     if (dmg) {
-      $$("[data-size]").forEach(el => el.textContent = (dmg.size / 1048576).toFixed(1).replace(".", D.decimal) + " MB");
+      $$("[data-size]").forEach(el => el.textContent = (dmg.size / 1000000).toFixed(1).replace(".", D.decimal) + " MB");
       $$("[data-download]").forEach(a => a.href = dmg.browser_download_url);
     }
   }).catch(() => {});
