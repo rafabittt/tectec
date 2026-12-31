@@ -39,7 +39,8 @@ final class SoundEngine {
     static let sampleRate: Double = 48_000
     static let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1)!
 
-    private let engine = AVAudioEngine()
+    private static let headroomDB: Float = 3
+    private let engine: AVAudioEngine
     private let environment = AVAudioEnvironmentNode()
     private var voices: [AVAudioPlayerNode] = []
     private var nextVoice = 0
@@ -64,10 +65,21 @@ final class SoundEngine {
     var headphones = false { didSet { applyRendering() } }
     var pitchVariation = true
 
-    init(idlePause: TimeInterval = 30) {
+    init(idlePause: TimeInterval = 30, engine: AVAudioEngine = AVAudioEngine()) {
+        self.engine = engine
         self.idlePause = idlePause
         engine.attach(environment)
-        engine.connect(environment, to: engine.mainMixerNode, format: nil)
+        // O áudio espacial e as teclas simultâneas podem somar picos acima de 0 dBFS
+        // mesmo com as gravações já limitadas. Protege a mistura final.
+        let limiter = AVAudioUnitEffect(audioComponentDescription: AudioComponentDescription(
+            componentType: kAudioUnitType_Effect, componentSubType: kAudioUnitSubType_PeakLimiter,
+            componentManufacturer: kAudioUnitManufacturer_Apple, componentFlags: 0, componentFlagsMask: 0))
+        engine.attach(limiter)
+        AudioUnitSetParameter(limiter.audioUnit, kLimiterParam_AttackTime, kAudioUnitScope_Global, 0, 0.001, 0)
+        // A unidade da Apple pode deixar passar picos curtos. Compensa a margem na entrada.
+        AudioUnitSetParameter(limiter.audioUnit, kLimiterParam_PreGain, kAudioUnitScope_Global, 0, Self.headroomDB, 0)
+        engine.connect(environment, to: limiter, format: nil)
+        engine.connect(limiter, to: engine.mainMixerNode, format: nil)
         environment.listenerPosition = AVAudio3DPoint(x: 0, y: 0, z: 0)
         environment.distanceAttenuationParameters.distanceAttenuationModel = .inverse
         environment.distanceAttenuationParameters.referenceDistance = 10
@@ -92,7 +104,7 @@ final class SoundEngine {
     func start() {
         do {
             if !engine.isRunning { try engine.start() }
-            lowerLatency()
+            if !engine.isInManualRenderingMode { lowerLatency() }
             for v in voices where !v.isPlaying { v.play() }
             scheduleIdlePause()
         } catch {
@@ -128,13 +140,8 @@ final class SoundEngine {
         guard let user = Volume.decibels(level) else { engine.mainMixerNode.outputVolume = 0; boosted = rawBank; return }
         // o reforço tem limite: abaixo dele o teclado também fica mais baixo
         let db = min(user + compensationDB, Volume.maxDB)
-        if db <= 0 {
-            engine.mainMixerNode.outputVolume = pow(10, db / 20)
-            boosted = rawBank
-        } else {
-            engine.mainMixerNode.outputVolume = 1
-            boosted = Self.boost(rawBank, gain: pow(10, db / 20))
-        }
+        engine.mainMixerNode.outputVolume = pow(10, (min(db, 0) - Self.headroomDB) / 20)
+        boosted = db > 0 ? Self.boost(rawBank, gain: pow(10, db / 20)) : rawBank
     }
 
     private static func softClip(_ u: Float) -> Float {
